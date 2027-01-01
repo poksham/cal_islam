@@ -1,30 +1,29 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <!-- Google Tag Manager (GTM-T4TV5Z32) Placeholder -->
-  <!-- Tampal skrip Google Tag Manager GTM-T4TV5Z32 di sini jika diperlukan -->
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T4TV5Z32');</script>
-<!-- End Google Tag Manager -->
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T4TV5Z32');</script>
+  <!-- End Google Tag Manager -->
 
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '572073643);
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- PWA Meta Tags -->
   <meta name="theme-color" content="#064e3b" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kalendar 2027" />
@@ -36,18 +35,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="description" content="Kalendar Islam (Hijrah) &amp; Umum 2027 untuk Malaysia dan Singapura. Lengkap dengan jadual waktu solat hari Jumaat, cuti umum MY &amp; SG, mod Rumi/Jawi, dan hadis harian." />
   <meta name="keywords" content="kalendar islam 2027, takwim hijrah 2027, kalendar malaysia 2027, kalendar singapura 2027, cuti umum 2027, waktu solat jumaat, 1448H, 1449H, ramadan 2027, hari raya 2027" />
   <meta name="author" content="Poksham" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://example.com/" />
 
   <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:site_name" content="Kalendar Islam &amp; Umum 2027" />
   <meta property="og:title" content="Kalendar Islam &amp; Umum 2027 (Malaysia &amp; Singapura)" />
   <meta property="og:description" content="Takwim Hijrah 1448H-1449H lengkap dengan cuti umum MY &amp; SG, waktu solat Jumaat, mod Rumi/Jawi, dan hadis harian." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://example.com/icon-512.png" />
   <meta property="og:locale" content="ms_MY" />
+  <meta property="og:locale:alternate" content="en_SG" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kalendar Islam &amp; Umum 2027 (Malaysia &amp; Singapura)" />
   <meta name="twitter:description" content="Takwim Hijrah 1448H-1449H lengkap dengan cuti umum MY &amp; SG, waktu solat Jumaat, mod Rumi/Jawi, dan hadis harian." />
+  <meta name="twitter:image" content="https://example.com/icon-512.png" />
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -55,9 +60,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Kalendar Islam & Umum 2027 (Malaysia & Singapura)",
+    "url": "https://example.com/",
+    "inLanguage": "ms-MY",
     "description": "Kalendar Islam (Hijrah) & Umum 2027 untuk Malaysia dan Singapura dengan waktu solat hari Jumaat, cuti umum, mod Rumi/Jawi, dan hadis harian.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "MYR"
+    },
     "author": {
       "@type": "Person",
       "name": "Poksham"
@@ -147,7 +159,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       opacity: 0;
     }
 
-    /* Emerald Gradient Header (2 Columns) */
     .cal-header {
       background: linear-gradient(125deg, #064e3b 0%, #047857 100%);
       color: #ffffff;
@@ -265,7 +276,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
     }
 
-    /* Weekday Header Row (Monday -> Sunday) */
     .weekday-row {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -328,7 +338,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
     }
 
-    /* 7-Column Calendar Grid */
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -475,7 +484,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
     }
 
-    /* Monthly Events Legend inside Calendar Card */
     .cal-legend {
       background: #f8fafc;
       border-top: 1px solid var(--slate-200);
@@ -937,7 +945,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       background: var(--emerald-900);
     }
 
-    /* ==================== PRINT STYLES ==================== */
     @media print {
       body {
         background: #ffffff !important;
@@ -957,7 +964,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
   <div class="app-container">
-    <!-- 1. TOP: Calendar Card -->
     <main id="calendarCard" class="calendar-card">
       <header class="cal-header">
         <div class="cal-header-left">
@@ -985,9 +991,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </section>
     </main>
 
-    <!-- 2. MIDDLE: Compact 2-Row Control Toolbar -->
     <section class="controls-bar no-print" aria-label="Kawalan Kalendar">
-      <!-- Row 1: Prev, Month Dropdown, Next, Print -->
       <div class="ctrl-row">
         <button id="prevBtn" class="arrow-btn" type="button" aria-label="Bulan Sebelum">‹</button>
         <select id="monthSelect" class="month-select" aria-label="Pilih Bulan"></select>
@@ -995,7 +999,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <button id="printBtn" class="print-btn" type="button" aria-label="Cetak Kalendar" title="Cetak">🖨</button>
       </div>
 
-      <!-- Row 2: Rumi / Jawi & MY / SG Filter -->
       <div class="ctrl-row">
         <div class="segmented" role="group" aria-label="Pilihan Tulisan">
           <button id="rumiBtn" class="seg-btn active" type="button">Rumi</button>
@@ -1009,20 +1012,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </section>
 
-    <!-- 3. BOTTOM: Friday Prayer Times Panel -->
     <aside class="prayer-card">
       <div class="prayer-header">
         <h2 id="prayerTitle" class="prayer-title">Jadual Waktu Solat Hari Jumaat</h2>
-        <select id="citySelect" class="city-select" aria-label="Pilih Bandar">
-          <option value="kl">Kuala Lumpur</option>
-          <option value="shah_alam">Shah Alam</option>
-          <option value="jb">Johor Bahru</option>
-          <option value="kuantan">Kuantan</option>
-          <option value="kota_bharu">Kota Bharu</option>
-          <option value="kuching">Kuching</option>
-          <option value="kk">Kota Kinabalu</option>
-          <option value="sg">Singapura</option>
-        </select>
+        <select id="citySelect" class="city-select" aria-label="Pilih Bandar"></select>
       </div>
 
       <div class="prayer-table-wrap">
@@ -1037,13 +1030,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </p>
     </aside>
 
-    <!-- 4. Centered Footer -->
     <footer class="app-footer">
       App by Poksham - Hak Cipta Terpelihara
     </footer>
   </div>
 
-  <!-- Daily Hadith Modal -->
   <div id="dateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div class="modal-head">
@@ -1070,6 +1061,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'جولاي', 'اوڬوس', 'سيڤتيمبر', 'اوكتوبر', 'نوۏيمبر', 'ديسيمبر'
       ];
 
+      var CITIES = [
+        { id: 'kl', rumi: 'Kuala Lumpur', jawi: 'کوالا لومڤور' },
+        { id: 'shah_alam', rumi: 'Shah Alam', jawi: 'شاه عالم' },
+        { id: 'jb', rumi: 'Johor Bahru', jawi: 'جوهور بهرو' },
+        { id: 'kuantan', rumi: 'Kuantan', jawi: 'کوانتن' },
+        { id: 'kota_bharu', rumi: 'Kota Bharu', jawi: 'کوتا بهارو' },
+        { id: 'kuching', rumi: 'Kuching', jawi: 'کوچيڠ' },
+        { id: 'kk', rumi: 'Kota Kinabalu', jawi: 'کوتا کينابالو' },
+        { id: 'sg', rumi: 'Singapura', jawi: 'سيڠاڤورا' }
+      ];
+
       var HIJRI_MS = [
         '', 'Muharram', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jamadilawal', 'Jamadilakhir',
         'Rejab', 'Syaaban', 'Ramadan', 'Syawal', 'Zulkaedah', 'Zulhijjah'
@@ -1080,7 +1082,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
       ];
 
-      // Week starts on MONDAY: Isnin (0) .. Jumaat (4) .. Sabtu (5) .. Ahad (6)
       var WEEKDAYS = [
         { rumi: 'ISNIN',  jawi: 'اثنين', cls: '' },
         { rumi: 'SELASA', jawi: 'ثلاث',  cls: '' },
@@ -1091,7 +1092,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         { rumi: 'AHAD',   jawi: 'احد',   cls: 'sun' }
       ];
 
-      // Anchor: 1 Jan 2027 = 23 Rejab 1448H
       var HIJRI_MONTHS_SEQ = [
         { y: 1448, m: 7,  len: 30 },
         { y: 1448, m: 8,  len: 30 },
@@ -1232,6 +1232,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         modalCloseBtn: document.getElementById('modalCloseBtn')
       };
 
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
       function toArabicDigits(val) {
         var map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
         return String(val).replace(/\d/g, function (d) { return map[Number(d)]; });
@@ -1304,8 +1312,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
       }
 
+      function populateCitySelect() {
+        var isJawi = state.script === 'jawi';
+        el.citySelect.innerHTML = '';
+        for (var i = 0; i < CITIES.length; i++) {
+          var c = CITIES[i];
+          var opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = isJawi ? c.jawi : c.rumi;
+          if (c.id === state.city) opt.selected = true;
+          el.citySelect.appendChild(opt);
+        }
+      }
+
       function renderPrayerTable() {
         var isJawi = state.script === 'jawi';
+        populateCitySelect();
         el.prayerTitle.textContent = isJawi ? 'جدوال وقتو صلاة هاري جمعة' : 'Jadual Waktu Solat Hari Jumaat';
         el.prayerTitle.className = 'prayer-title' + (isJawi ? ' font-jawi' : '');
         el.prayerNote.textContent = isJawi
@@ -1343,7 +1365,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         el.prevBtn.disabled = month === 0;
         el.nextBtn.disabled = month === 11;
 
-        // Dynamic Header Title & Hijri Range
         el.monthTitle.textContent = (isJawi ? MONTHS_JAWI[month] : MONTHS_MS[month]) + ' ' +
           (isJawi ? toArabicDigits(YEAR) : YEAR);
         el.monthTitle.className = 'cal-month-title' + (isJawi ? ' font-jawi' : '');
@@ -1376,13 +1397,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }
         }
 
-        // Weekday headers (Monday -> Sunday)
         el.weekdayRow.innerHTML = WEEKDAYS.map(function (wd) {
           return '<div class="weekday-cell ' + wd.cls + (isJawi ? ' font-jawi' : '') + '">' +
             (isJawi ? wd.jawi : wd.rumi) + '</div>';
         }).join('');
 
-        // Calculate Monday-based grid
         var firstDayMonday = (firstDay.getDay() + 6) % 7;
         var daysInMonth = lastDay.getDate();
         var prevMonthDays = new Date(YEAR, month, 0).getDate();
@@ -1425,6 +1444,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           cell.className = classes.join(' ');
           cell.setAttribute('role', 'gridcell');
           cell.setAttribute('tabindex', '0');
+          cell.setAttribute('aria-label', cellDate.getDate() + ' ' + MONTHS_MS[cellDate.getMonth()] + ' ' + YEAR);
 
           var hijriStr = isJawi
             ? toArabicDigits(hDate.d) + ' ' + HIJRI_AR[hDate.m]
@@ -1434,7 +1454,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
           var eventsHtml = events.map(function (ev) {
             var flag = ev.country === 'MY' ? '🇲🇾 ' : (ev.country === 'SG' ? '🇸🇬 ' : '');
-            return '<div class="event-pill ' + ev.type + '" title="' + ev.title + '">' + flag + ev.title + '</div>';
+            var safeTitle = escapeHtml(ev.title);
+            return '<div class="event-pill ' + ev.type + '" title="' + safeTitle + '">' + flag + safeTitle + '</div>';
           }).join('');
 
           cell.innerHTML =
@@ -1476,7 +1497,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             var monLabel = isJawi ? MONTHS_JAWI[month] : MONTHS_MS[month].slice(0, 3);
             return '<span class="h-chip ' + ev.type + '">' +
               '<span class="h-chip-date">' + dayLabel + ' ' + monLabel + '</span>' +
-              '<span>' + ev.title + '</span>' +
+              '<span>' + escapeHtml(ev.title) + '</span>' +
               '<span style="opacity:0.75;font-size:9.5px;">(' + tag + ')</span>' +
             '</span>';
           }).join('');
@@ -1503,7 +1524,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         var evHtml = events.map(function (ev) {
           var scope = ev.country === 'MY' ? 'Malaysia' : (ev.country === 'SG' ? 'Singapura' : 'MY & SG');
           return '<div class="modal-event-item ' + ev.type + '">' +
-            '<span>' + ev.title + '</span>' +
+            '<span>' + escapeHtml(ev.title) + '</span>' +
             '<span style="font-size:11px;opacity:0.8;">' + scope + '</span>' +
           '</div>';
         }).join('');
@@ -1527,6 +1548,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           hadithHtml;
 
         el.dateModal.classList.add('open');
+        el.modalCloseBtn.focus();
       }
 
       function closeModal() {
@@ -1563,7 +1585,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         renderCalendar();
       }
 
-      // Event Listeners
       el.prevBtn.addEventListener('click', function () { goToMonth(state.month - 1); });
       el.nextBtn.addEventListener('click', function () { goToMonth(state.month + 1); });
       el.monthSelect.addEventListener('change', function (e) { goToMonth(Number(e.target.value)); });
@@ -1585,7 +1606,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         if (e.key === 'Escape') closeModal();
       });
 
-      // Touch Swipe Support (Left = Next, Right = Previous, threshold 50px)
       var touchStartX = 0;
       var touchStartY = 0;
 
@@ -1608,12 +1628,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
       }, { passive: true });
 
-      // Initial Render
       renderCalendar();
     })();
   </script>
 
-  <!-- Safe Service Worker Registration -->
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', function () {
