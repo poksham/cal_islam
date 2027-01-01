@@ -243,6 +243,13 @@
       font-size: 17px;
     }
 
+    .cal-hijri-note {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: rgba(254, 243, 199, 0.8);
+      margin-top: 1px;
+    }
+
     @media (max-width: 400px) {
       .cal-header {
         padding: 10px 10px;
@@ -726,6 +733,12 @@
       cursor: pointer;
     }
 
+    .city-select optgroup {
+      background: #064e3b;
+      color: #fde68a;
+      font-weight: 800;
+    }
+
     .prayer-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -919,50 +932,143 @@
       margin: 0 0 8px 0;
     }
 
-    .hadith-source {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--emerald-900);
-      margin: 0 0 12px 0;
+    /* ==================== SINGLE-PAGE A4 PORTRAIT PRINT STYLES (2 MONTHS) ==================== */
+    .print-two-months {
+      display: none;
     }
 
-    .myhadith-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--emerald-950);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .myhadith-link:hover {
-      background: var(--emerald-900);
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
     }
 
     @media print {
-      body {
+      html, body {
         background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .no-print {
+
+      /* Sembunyikan UI biasa semasa cetak */
+      .app-container {
         display: none !important;
       }
-      .app-container {
-        max-width: 100%;
-        padding: 0;
+
+      /* Paparkan bekas 2 bulan */
+      .print-two-months {
+        display: flex !important;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
       }
-      .calendar-card, .prayer-card {
+
+      .print-sheet-block {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-two-months .calendar-card,
+      .print-two-months .prayer-card {
         box-shadow: none !important;
+        border-width: 1.5px !important;
+      }
+
+      .print-two-months .cal-header {
+        padding: 5px 10px !important;
+      }
+      .print-two-months .cal-month-title {
+        font-size: 16px !important;
+      }
+      .print-two-months .cal-hijri-range {
+        font-size: 10px !important;
+      }
+      .print-two-months .gold-badge {
+        font-size: 7.5px !important;
+        padding: 2px 6px !important;
+      }
+      .print-two-months .cal-sub-year {
+        font-size: 8.5px !important;
+      }
+      .print-two-months .weekday-cell {
+        padding: 3px 2px !important;
+        font-size: 8.5px !important;
+      }
+      .print-two-months .day-cell {
+        min-height: 35px !important;
+        padding: 2px 3px !important;
+      }
+      .print-two-months .greg-num {
+        font-size: 13px !important;
+        margin: 0 !important;
+      }
+      .print-two-months .hijri-text {
+        font-size: 7px !important;
+      }
+      .print-two-months .event-pill {
+        font-size: 6.5px !important;
+        padding: 1px 2px !important;
+        line-height: 1.05 !important;
+      }
+      .print-two-months .cal-legend {
+        padding: 4px 8px !important;
+        gap: 3px !important;
+      }
+      .print-two-months .legend-heading {
+        font-size: 8px !important;
+      }
+      .print-two-months .h-chip {
+        font-size: 7.5px !important;
+        padding: 1px 5px !important;
+      }
+      .print-two-months .swipe-hint {
+        display: none !important;
+      }
+
+      .print-two-months .prayer-card {
+        padding: 5px 8px !important;
+      }
+      .print-two-months .prayer-header {
+        padding-bottom: 3px !important;
+        margin-bottom: 3px !important;
+      }
+      .print-two-months .prayer-title {
+        font-size: 9.5px !important;
+      }
+      .print-two-months .city-select {
+        height: 22px !important;
+        font-size: 9px !important;
+      }
+      .print-two-months .prayer-table th,
+      .print-two-months .prayer-table td {
+        padding: 2px 1px !important;
+        font-size: 8px !important;
+      }
+      .print-two-months .prayer-note {
+        margin-top: 2px !important;
+        font-size: 7px !important;
+      }
+
+      .print-footer {
+        text-align: center;
+        font-size: 8.5px;
+        font-weight: 700;
+        color: #064e3b;
+        margin-top: 2px;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4TV5Z32"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <div class="app-container">
     <main id="calendarCard" class="calendar-card">
       <header class="cal-header">
@@ -978,6 +1084,7 @@
         <div class="cal-header-right">
           <h1 id="monthTitle" class="cal-month-title">JANUARI 2027</h1>
           <div id="hijriRange" class="cal-hijri-range">Rejab – Syaaban 1448H</div>
+          <div id="hijriNote" class="cal-hijri-note">(Anggaran Hijrah)</div>
         </div>
       </header>
 
@@ -987,7 +1094,7 @@
       <section class="cal-legend">
         <h3 id="eventsTitle" class="legend-heading">Peristiwa &amp; Cuti Umum Bulan Ini</h3>
         <div id="holidayChips" class="holiday-chips"></div>
-        <div id="swipeHint" class="swipe-hint">💡 Leret (swipe) kiri/kanan pada kalendar untuk tukar bulan • Klik tarikh untuk Hadis Harian</div>
+        <div id="swipeHint" class="swipe-hint">💡 Leret (swipe) kiri/kanan pada kalendar untuk tukar bulan • Klik tarikh untuk Hadis Harian • Tarikh Hijrah adalah anggaran</div>
       </section>
     </main>
 
@@ -1035,6 +1142,8 @@
     </footer>
   </div>
 
+  <div id="printTwoMonths" class="print-two-months" aria-hidden="true"></div>
+
   <div id="dateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div class="modal-head">
@@ -1062,14 +1171,26 @@
       ];
 
       var CITIES = [
-        { id: 'kl', rumi: 'Kuala Lumpur', jawi: 'کوالا لومڤور' },
-        { id: 'shah_alam', rumi: 'Shah Alam', jawi: 'شاه عالم' },
-        { id: 'jb', rumi: 'Johor Bahru', jawi: 'جوهور بهرو' },
-        { id: 'kuantan', rumi: 'Kuantan', jawi: 'کوانتن' },
-        { id: 'kota_bharu', rumi: 'Kota Bharu', jawi: 'کوتا بهارو' },
-        { id: 'kuching', rumi: 'Kuching', jawi: 'کوچيڠ' },
-        { id: 'kk', rumi: 'Kota Kinabalu', jawi: 'کوتا کينابالو' },
-        { id: 'sg', rumi: 'Singapura', jawi: 'سيڠاڤورا' }
+        // Malaysia (dengan kod zon e-Solat JAKIM)
+        { id: 'kl',           country: 'MY', zone: 'WLY01', rumi: 'Kuala Lumpur',     jawi: 'کوالا لومڤور' },
+        { id: 'putrajaya',    country: 'MY', zone: 'WLY01', rumi: 'Putrajaya',        jawi: 'ڤوتراجاي' },
+        { id: 'shah_alam',    country: 'MY', zone: 'SGR03', rumi: 'Shah Alam',        jawi: 'شاه عالم' },
+        { id: 'jb',           country: 'MY', zone: 'JHR02', rumi: 'Johor Bahru',      jawi: 'جوهور بهرو' },
+        { id: 'melaka',       country: 'MY', zone: 'MLK01', rumi: 'Bandaraya Melaka', jawi: 'باندرارا ملکا' },
+        { id: 'seremban',     country: 'MY', zone: 'NGS03', rumi: 'Seremban',         jawi: 'سرمبن' },
+        { id: 'penang',       country: 'MY', zone: 'PNG01', rumi: 'George Town',      jawi: 'جورج تاون' },
+        { id: 'ipoh',         country: 'MY', zone: 'PRK02', rumi: 'Ipoh',             jawi: 'ايڤوه' },
+        { id: 'alor_setar',   country: 'MY', zone: 'KDH01', rumi: 'Alor Setar',       jawi: 'الور ستر' },
+        { id: 'kangar',       country: 'MY', zone: 'PLS01', rumi: 'Kangar',           jawi: 'کڠر' },
+        { id: 'kuantan',      country: 'MY', zone: 'PHG02', rumi: 'Kuantan',          jawi: 'کوانتن' },
+        { id: 'k_terengganu', country: 'MY', zone: 'TRG01', rumi: 'Kuala Terengganu', jawi: 'کوالا ترڠݢانو' },
+        { id: 'kota_bharu',   country: 'MY', zone: 'KTN01', rumi: 'Kota Bharu',       jawi: 'کوتا بهارو' },
+        { id: 'kuching',      country: 'MY', zone: 'SWK12', rumi: 'Kuching',          jawi: 'کوچيڠ' },
+        { id: 'miri',         country: 'MY', zone: 'SWK05', rumi: 'Miri',             jawi: 'ميري' },
+        { id: 'kk',           country: 'MY', zone: 'SBH07', rumi: 'Kota Kinabalu',    jawi: 'کوتا کينابالو' },
+        { id: 'labuan',       country: 'MY', zone: 'WLY02', rumi: 'Labuan',           jawi: 'لابوان' },
+        // Singapura (MUIS)
+        { id: 'sg',           country: 'SG', zone: 'MUIS',  rumi: 'Singapura',        jawi: 'سيڠاڤورا' }
       ];
 
       var HIJRI_MS = [
@@ -1092,6 +1213,7 @@
         { rumi: 'AHAD',   jawi: 'احد',   cls: 'sun' }
       ];
 
+      // Anchor: 1 Jan 2027 = 22 Rejab 1448H
       var HIJRI_MONTHS_SEQ = [
         { y: 1448, m: 7,  len: 30 },
         { y: 1448, m: 8,  len: 30 },
@@ -1111,43 +1233,54 @@
 
       var HOLIDAYS_2027 = {
         '2027-01-01': [{ title: 'Tahun Baru 2027', type: 'public', country: 'ALL' }],
-        '2027-01-05': [{ title: 'Israk & Mikraj (1448H)', type: 'islam', country: 'MY' }],
+        '2027-01-05': [{ title: 'Israk & Mikraj (1448H) — Semak takwim', type: 'islam', country: 'MY' }],
         '2027-01-14': [{ title: 'Keputeraan YDPB N. Sembilan', type: 'public', country: 'MY' }],
-        '2027-01-22': [{ title: 'Hari Thaipusam', type: 'public', country: 'MY' }],
-        '2027-01-23': [{ title: 'Nisfu Syaaban', type: 'islam', country: 'ALL' }],
+        '2027-01-22': [{ title: 'Hari Thaipusam — Semak negeri', type: 'public', country: 'MY' }],
+        '2027-01-24': [{ title: 'Nisfu Syaaban (15 Syaaban)', type: 'islam', country: 'ALL' }],
         '2027-02-01': [{ title: 'Hari Wilayah Persekutuan', type: 'public', country: 'MY' }],
-        '2027-02-06': [{ title: 'Tahun Baru Cina', type: 'public', country: 'ALL' }],
-        '2027-02-07': [{ title: 'Tahun Baru Cina (Hari ke-2)', type: 'public', country: 'ALL' }],
-        '2027-02-08': [{ title: 'Awal Ramadan 1448H', type: 'islam', country: 'ALL' }],
-        '2027-02-24': [{ title: 'Nuzul Al-Quran', type: 'islam', country: 'MY' }],
-        '2027-03-10': [{ title: 'Hari Raya Aidilfitri', type: 'islam', country: 'ALL' }],
-        '2027-03-11': [{ title: 'Aidilfitri (Hari ke-2)', type: 'islam', country: 'MY' }],
+        '2027-02-06': [{ title: 'Tahun Baru Cina — Semak takwim', type: 'public', country: 'ALL' }],
+        '2027-02-07': [{ title: 'Tahun Baru Cina (Hari ke-2) — Semak takwim', type: 'public', country: 'ALL' }],
+        '2027-02-09': [{ title: 'Awal Ramadan 1448H (Anggaran)', type: 'islam', country: 'ALL' }],
+        '2027-02-25': [{ title: 'Nuzul Al-Quran (Anggaran)', type: 'islam', country: 'MY' }],
+        '2027-03-11': [{ title: 'Hari Raya Aidilfitri (Anggaran)', type: 'islam', country: 'ALL' }],
+        '2027-03-12': [{ title: 'Aidilfitri Hari ke-2 (Anggaran)', type: 'islam', country: 'MY' }],
         '2027-03-26': [{ title: 'Good Friday', type: 'public', country: 'SG' }],
         '2027-05-01': [{ title: 'Hari Pekerja', type: 'public', country: 'ALL' }],
-        '2027-05-16': [{ title: 'Hari Arafah', type: 'islam', country: 'ALL' }],
-        '2027-05-17': [{ title: 'Hari Raya Aidiladha', type: 'islam', country: 'ALL' }],
-        '2027-05-20': [{ title: 'Hari Wesak', type: 'public', country: 'ALL' }],
-        '2027-06-06': [{ title: 'Awal Muharram 1449H', type: 'islam', country: 'ALL' }],
+        '2027-05-18': [{ title: 'Hari Arafah (Anggaran)', type: 'islam', country: 'ALL' }],
+        '2027-05-19': [{ title: 'Hari Raya Aidiladha (Anggaran)', type: 'islam', country: 'ALL' }],
+        '2027-05-20': [{ title: 'Hari Wesak — Semak takwim', type: 'public', country: 'ALL' }],
         '2027-06-07': [{ title: 'Keputeraan YDPA', type: 'public', country: 'MY' }],
-        '2027-06-15': [{ title: 'Hari Asyura (10 Muharram)', type: 'islam', country: 'ALL' }],
+        '2027-06-08': [{ title: 'Awal Muharram 1449H (Anggaran)', type: 'islam', country: 'ALL' }],
+        '2027-06-17': [{ title: 'Hari Asyura (Anggaran)', type: 'islam', country: 'ALL' }],
         '2027-08-09': [{ title: 'Hari Kebangsaan SG', type: 'public', country: 'SG' }],
-        '2027-08-15': [{ title: 'Maulidur Rasul 1449H', type: 'islam', country: 'ALL' }],
+        '2027-08-17': [{ title: 'Maulidur Rasul 1449H (Anggaran)', type: 'islam', country: 'ALL' }],
         '2027-08-31': [{ title: 'Hari Kebangsaan MY', type: 'public', country: 'MY' }],
         '2027-09-16': [{ title: 'Hari Malaysia', type: 'public', country: 'MY' }],
-        '2027-10-28': [{ title: 'Hari Deepavali', type: 'public', country: 'ALL' }],
+        '2027-10-28': [{ title: 'Hari Deepavali — Semak takwim', type: 'public', country: 'ALL' }],
         '2027-12-25': [{ title: 'Hari Krismas', type: 'public', country: 'ALL' }],
-        '2027-12-26': [{ title: 'Israk & Mikraj 1449H', type: 'islam', country: 'MY' }]
+        '2027-12-28': [{ title: 'Israk & Mikraj 1449H (Anggaran)', type: 'islam', country: 'MY' }]
       };
 
+      // Rujukan asas 1 Januari 2027 (Subuh, Syuruk, Zohor, Asar, Maghrib, Isyak)
       var BASE_PRAYER_TIMES = {
-        kl:         ['06:04', '07:17', '13:20', '16:40', '19:20', '20:32'],
-        shah_alam:  ['06:05', '07:18', '13:21', '16:41', '19:21', '20:33'],
-        jb:         ['05:56', '07:09', '13:13', '16:33', '19:14', '20:26'],
-        kuantan:    ['05:58', '07:11', '13:14', '16:34', '19:15', '20:27'],
-        kota_bharu: ['06:02', '07:14', '13:17', '16:37', '19:17', '20:29'],
-        kuching:    ['05:29', '06:42', '12:46', '16:08', '18:45', '19:58'],
-        kk:         ['05:11', '06:24', '12:21', '15:42', '18:14', '19:28'],
-        sg:         ['05:55', '07:08', '13:12', '16:32', '19:13', '20:25']
+        kl:           ['06:04', '07:17', '13:19', '16:42', '19:16', '20:31'], // WLY01 (JAKIM)
+        putrajaya:    ['06:04', '07:17', '13:19', '16:42', '19:16', '20:31'], // WLY01 (JAKIM)
+        shah_alam:    ['06:05', '07:18', '13:21', '16:41', '19:21', '20:33'], // SGR03
+        jb:           ['05:56', '07:09', '13:13', '16:33', '19:14', '20:26'], // JHR02
+        melaka:       ['06:01', '07:14', '13:16', '16:36', '19:16', '20:28'], // MLK01
+        seremban:     ['06:03', '07:15', '13:18', '16:38', '19:18', '20:30'], // NGS03
+        penang:       ['06:14', '07:26', '13:28', '16:46', '19:26', '20:38'], // PNG01
+        ipoh:         ['06:09', '07:21', '13:23', '16:42', '19:22', '20:34'], // PRK02
+        alor_setar:   ['06:15', '07:27', '13:28', '16:46', '19:25', '20:37'], // KDH01
+        kangar:       ['06:17', '07:29', '13:29', '16:47', '19:26', '20:38'], // PLS01
+        kuantan:      ['05:58', '07:11', '13:14', '16:34', '19:15', '20:27'], // PHG02
+        k_terengganu: ['05:59', '07:11', '13:14', '16:34', '19:15', '20:27'], // TRG01
+        kota_bharu:   ['06:02', '07:14', '13:17', '16:37', '19:17', '20:29'], // KTN01
+        kuching:      ['05:29', '06:42', '12:46', '16:08', '18:45', '19:58'], // SWK12
+        miri:         ['05:14', '06:25', '12:26', '15:46', '18:22', '19:34'], // SWK05
+        kk:           ['05:11', '06:24', '12:21', '15:42', '18:14', '19:28'], // SBH07
+        labuan:       ['05:16', '06:29', '12:27', '15:48', '18:21', '19:34'], // WLY02
+        sg:           ['05:44', '07:08', '13:10', '16:34', '19:10', '20:25']  // MUIS
       };
 
       var MONTH_OFFSET = [0, 2, -3, -9, -12, -10, -6, -8, -14, -20, -18, -8];
@@ -1207,6 +1340,7 @@
         calendarCard: document.getElementById('calendarCard'),
         monthTitle: document.getElementById('monthTitle'),
         hijriRange: document.getElementById('hijriRange'),
+        hijriNote: document.getElementById('hijriNote'),
         weekdayRow: document.getElementById('weekdayRow'),
         calendarGrid: document.getElementById('calendarGrid'),
         eventsTitle: document.getElementById('eventsTitle'),
@@ -1260,7 +1394,7 @@
         var anchor = new Date(2027, 0, 1);
         var current = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
         var diffDays = Math.round((current.getTime() - anchor.getTime()) / 86400000);
-        var hDay = 23 + diffDays;
+        var hDay = 22 + diffDays;
         if (hDay < 1) {
           return { d: 30 + hDay, m: 7, y: 1448 };
         }
@@ -1315,14 +1449,26 @@
       function populateCitySelect() {
         var isJawi = state.script === 'jawi';
         el.citySelect.innerHTML = '';
-        for (var i = 0; i < CITIES.length; i++) {
-          var c = CITIES[i];
-          var opt = document.createElement('option');
-          opt.value = c.id;
-          opt.textContent = isJawi ? c.jawi : c.rumi;
-          if (c.id === state.city) opt.selected = true;
-          el.citySelect.appendChild(opt);
-        }
+
+        var groups = [
+          { country: 'MY', label: isJawi ? 'مليسيا' : 'Malaysia' },
+          { country: 'SG', label: isJawi ? 'سيڠاڤورا' : 'Singapura' }
+        ];
+
+        groups.forEach(function (g) {
+          var optgroup = document.createElement('optgroup');
+          optgroup.label = g.label;
+
+          CITIES.filter(function (c) { return c.country === g.country; }).forEach(function (c) {
+            var opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = (isJawi ? c.jawi : c.rumi) + ' (' + c.zone + ')';
+            if (c.id === state.city) opt.selected = true;
+            optgroup.appendChild(opt);
+          });
+
+          el.citySelect.appendChild(optgroup);
+        });
       }
 
       function renderPrayerTable() {
@@ -1378,6 +1524,7 @@
         if (isJawi) {
           el.hijriRange.className = 'cal-hijri-range font-jawi';
           el.hijriRange.dir = 'rtl';
+          el.hijriNote.textContent = '(أڠڬرن هجرة)';
           if (hStart.m === hEnd.m) {
             el.hijriRange.textContent = HIJRI_AR[hStart.m] + ' ' + toArabicDigits(hStart.y) + ' هـ';
           } else {
@@ -1389,6 +1536,7 @@
         } else {
           el.hijriRange.className = 'cal-hijri-range';
           el.hijriRange.dir = 'ltr';
+          el.hijriNote.textContent = '(Anggaran Hijrah)';
           if (hStart.m === hEnd.m) {
             el.hijriRange.textContent = HIJRI_MS[hStart.m] + ' ' + hStart.y + 'H';
           } else {
@@ -1484,8 +1632,8 @@
         el.eventsTitle.textContent = isJawi ? 'ڤريستيوا & چوتي عموم بولن اين' : 'Peristiwa & Cuti Umum Bulan Ini';
         el.eventsTitle.className = 'legend-heading' + (isJawi ? ' font-jawi' : '');
         el.swipeHint.textContent = isJawi
-          ? 'ليريت كيري/كانن اونتوق توكر بولن • كليق تاريخ اونتوق حديث هارين'
-          : '💡 Leret (swipe) kiri/kanan pada kalendar untuk tukar bulan • Klik tarikh untuk Hadis Harian';
+          ? 'ليريت كيري/كانن اونتوق توكر بولن • كليق تاريخ اونتوق حديث هارين • تاريخ هجرة اداله أڠڬرن'
+          : '💡 Leret (swipe) kiri/kanan pada kalendar untuk tukar bulan • Klik tarikh untuk Hadis Harian • Tarikh Hijrah adalah anggaran';
 
         if (monthlyEvents.length === 0) {
           el.holidayChips.innerHTML = '<span style="font-size:11.5px;color:#64748b;font-style:italic;">' +
@@ -1588,7 +1736,46 @@
       el.prevBtn.addEventListener('click', function () { goToMonth(state.month - 1); });
       el.nextBtn.addEventListener('click', function () { goToMonth(state.month + 1); });
       el.monthSelect.addEventListener('change', function (e) { goToMonth(Number(e.target.value)); });
-      el.printBtn.addEventListener('click', function () { window.print(); });
+
+      function printTwoMonthsView() {
+        var printWrap = document.getElementById('printTwoMonths');
+        var originalMonth = state.month;
+        // Kira pasangan ganjil-genap: 0&1, 2&3, 4&5, 6&7, 8&9, 10&11
+        var firstMonth = state.month % 2 === 0 ? state.month : state.month - 1;
+        var secondMonth = firstMonth + 1;
+
+        printWrap.innerHTML = '';
+
+        [firstMonth, secondMonth].forEach(function (mIdx) {
+          state.month = mIdx;
+          renderCalendar();
+
+          var block = document.createElement('div');
+          block.className = 'print-sheet-block';
+
+          var calClone = el.calendarCard.cloneNode(true);
+          calClone.removeAttribute('id');
+
+          var prayerClone = document.querySelector('.prayer-card').cloneNode(true);
+
+          block.appendChild(calClone);
+          block.appendChild(prayerClone);
+          printWrap.appendChild(block);
+        });
+
+        var footer = document.createElement('div');
+        footer.className = 'print-footer';
+        footer.textContent = 'App by Poksham - Hak Cipta Terpelihara';
+        printWrap.appendChild(footer);
+
+        // Pulihkan semula bulan asal di skrin pengguna
+        state.month = originalMonth;
+        renderCalendar();
+
+        window.print();
+      }
+
+      el.printBtn.addEventListener('click', printTwoMonthsView);
       el.rumiBtn.addEventListener('click', function () { setScript('rumi'); });
       el.jawiBtn.addEventListener('click', function () { setScript('jawi'); });
       el.filterAllBtn.addEventListener('click', function () { setFilter('ALL'); });
