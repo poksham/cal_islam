@@ -8,18 +8,60 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-T4TV5Z32');</script>
   <!-- End Google Tag Manager -->
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- PWA Meta Tags -->
   <meta name="theme-color" content="#064e3b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kalendar 2027" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Kalendar Islam &amp; Umum 2027 - Malaysia &amp; Singapura</title>
+
+  <!-- SEO Meta Tags -->
+  <title>Kalendar Islam &amp; Umum 2027 (Malaysia &amp; Singapura) | Takwim 1448H-1449H</title>
+  <meta name="description" content="Kalendar Islam (Hijrah) &amp; Umum 2027 untuk Malaysia dan Singapura. Lengkap dengan jadual waktu solat hari Jumaat, tarikh cuti umum MY &amp; SG, mod Rumi/Jawi, dan hadis harian." />
+  <meta name="keywords" content="kalendar islam 2027, takwim hijrah 2027, kalendar malaysia 2027, kalendar singapura 2027, cuti umum 2027, waktu solat jumaat, 1448H, 1449H, ramadan 2027, hari raya 2027" />
+  <meta name="author" content="Poksham" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Tampal URL canonical & og:url laman anda di sini (contoh: poksham.github.io/cal_islam/) -->
+  <!-- <link rel="canonical" href="https://poksham.github.io/cal_islam/" /> -->
+  <!-- <meta property="og:url" content="https://poksham.github.io/cal_islam/" /> -->
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:title" content="Kalendar Islam &amp; Umum 2027 (Malaysia &amp; Singapura)" />
+  <meta property="og:description" content="Takwim Hijrah 1448H-1449H lengkap dengan cuti umum MY &amp; SG, waktu solat Jumaat, mod Rumi/Jawi, dan hadis harian." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ms_MY" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kalendar Islam &amp; Umum 2027 (Malaysia &amp; Singapura)" />
+  <meta name="twitter:description" content="Takwim Hijrah 1448H-1449H lengkap dengan cuti umum MY &amp; SG, waktu solat Jumaat, mod Rumi/Jawi, dan hadis harian." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kalendar Islam & Umum 2027 (Malaysia & Singapura)",
+    "description": "Kalendar Islam (Hijrah) & Umum 2027 untuk Malaysia dan Singapura dengan waktu solat hari Jumaat, cuti umum, mod Rumi/Jawi, dan hadis harian.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "author": {
+      "@type": "Person",
+      "name": "Poksham"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --emerald-950: #064e3b;
@@ -38,12 +80,10 @@
       --slate-900: #0f172a;
       --slate-700: #334155;
       --slate-500: #64748b;
-      --slate-300: #cbd5e1;
       --slate-200: #e2e8f0;
       --slate-100: #f1f5f9;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --radius-sm: 8px;
       --shadow-md: 0 8px 24px rgba(6, 78, 59, 0.14);
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
@@ -78,7 +118,7 @@
       padding: 10px;
     }
 
-    /* ==================== TOP CONTROLS BAR (EXACTLY 2 COMPACT ROWS) ==================== */
+    /* ==================== TOP TOOLBAR (STRICTLY 2 COMPACT ROWS) ==================== */
     .controls-bar {
       display: flex;
       flex-direction: column;
@@ -279,7 +319,7 @@
       width: 100%;
     }
 
-    /* Mobile / Portrait (9:16): Calendar on TOP, Prayer Times at BOTTOM */
+    /* Mobile / Portrait (9:16): Calendar on TOP, Prayer Times BELOW */
     .calendar-panel {
       order: 1;
       width: 100%;
@@ -302,8 +342,8 @@
       }
       .prayer-panel {
         order: 1;
-        flex: 0 0 315px;
-        width: 315px;
+        flex: 0 0 320px;
+        width: 320px;
       }
       .calendar-panel {
         order: 2;
@@ -480,7 +520,7 @@
       opacity: 0;
     }
 
-    /* Mosque Wall Calendar Binding Bar */
+    /* Wall Calendar Binding Bar */
     .binding-bar {
       height: 12px;
       background: #0f172a;
@@ -497,7 +537,7 @@
       background: linear-gradient(145deg, #e2e8f0, #64748b);
     }
 
-    /* Header Banner */
+    /* Balanced 2-Column Header Banner */
     .cal-header {
       background: linear-gradient(125deg, var(--emerald-950) 0%, var(--emerald-900) 60%, #0b5d56 100%);
       color: #ffffff;
@@ -562,10 +602,10 @@
     .cal-emblem {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 10.5px;
       font-weight: 600;
-      color: rgba(209, 250, 229, 0.85);
+      color: rgba(209, 250, 229, 0.9);
       padding-left: 2px;
     }
 
@@ -922,17 +962,18 @@
       display: inline-block;
     }
 
-    /* ==================== FOOTER ==================== */
+    /* ==================== CENTERED FOOTER ==================== */
     .app-footer {
       background: var(--emerald-950);
       color: #d1fae5;
-      padding: 10px 14px;
+      padding: 12px 14px;
       font-size: 11px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
     }
 
     .footer-brand {
@@ -1144,9 +1185,9 @@
   <!-- End Google Tag Manager (noscript) -->
 
   <div class="app-shell">
-    <!-- Top Controls Bar (Compact 2-Row Layout) -->
+    <!-- Top Controls Bar (Strictly 2 Compact Rows) -->
     <div class="controls-bar no-print">
-      <!-- Row 1: Previous, Month Select, Next, Print -->
+      <!-- Row 1: Prev, Month Dropdown, Next, Print, Install -->
       <div class="nav-group">
         <button id="prevBtn" class="arrow-btn" type="button" aria-label="Bulan Sebelum">‹</button>
         <select id="monthSelect" class="month-select" aria-label="Pilih Bulan"></select>
@@ -1161,7 +1202,7 @@
         </button>
       </div>
 
-      <!-- Row 2: Rumi/Jawi Toggle & Country Filter -->
+      <!-- Row 2: Rumi/Jawi Toggle & MY/SG Filter -->
       <div class="tools-group">
         <div class="segmented" role="group" aria-label="Pilihan Tulisan">
           <button id="scriptRumiBtn" class="seg-btn active" type="button">Rumi</button>
@@ -1176,9 +1217,9 @@
       </div>
     </div>
 
-    <!-- Main 2-Column (Desktop) / Swap (Mobile) Layout -->
+    <!-- Responsive Layout: Mobile (Calendar Top, Prayer Bottom) | PC (Prayer Left, Calendar Right) -->
     <div class="main-layout">
-      <!-- LEFT (Desktop) / BOTTOM (Mobile): Jadual Waktu Solat Hari Jumaat -->
+      <!-- Friday Prayer Times Panel -->
       <aside class="prayer-panel">
         <div class="prayer-card">
           <div class="prayer-title-row">
@@ -1191,15 +1232,8 @@
             <option value="kl">Kuala Lumpur / Putrajaya</option>
             <option value="shah_alam">Shah Alam (Selangor)</option>
             <option value="jb">Johor Bahru (Johor)</option>
-            <option value="george_town">George Town (Pulau Pinang)</option>
-            <option value="ipoh">Ipoh (Perak)</option>
-            <option value="seremban">Seremban (Negeri Sembilan)</option>
-            <option value="melaka">Bandar Melaka (Melaka)</option>
             <option value="kuantan">Kuantan (Pahang)</option>
-            <option value="k_terengganu">Kuala Terengganu</option>
             <option value="kota_bharu">Kota Bharu (Kelantan)</option>
-            <option value="alor_setar">Alor Setar (Kedah)</option>
-            <option value="kangar">Kangar (Perlis)</option>
             <option value="kuching">Kuching (Sarawak)</option>
             <option value="kk">Kota Kinabalu (Sabah)</option>
             <option value="sg">Singapura (SG)</option>
@@ -1218,7 +1252,7 @@
         </div>
       </aside>
 
-      <!-- RIGHT (Desktop) / TOP (Mobile): 7-Column Calendar -->
+      <!-- Calendar Panel -->
       <main class="calendar-panel">
         <div id="calendarCard" class="calendar-card">
           <div class="binding-bar no-print" aria-hidden="true">
@@ -1234,7 +1268,12 @@
           <header class="cal-header">
             <div class="cal-header-left">
               <span id="calKicker" class="cal-kicker">TAKWIM ISLAM &amp; UMUM • MY &amp; SG</span>
-              <span class="cal-emblem" aria-hidden="true">🌙 1448H – 1449H</span>
+              <span class="cal-emblem" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fde68a" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <span>1448H – 1449H</span>
+              </span>
             </div>
             <div class="cal-header-right">
               <h1 id="calMonthTitle" class="cal-month-title">JANUARI 2027</h1>
@@ -1254,8 +1293,8 @@
           </section>
 
           <footer class="app-footer">
-            <span id="footerDisclaimer">*Tarikh Hijrah &amp; cuti keagamaan tertakluk kepada pengumuman rasmi JAKIM / MUIS.</span>
             <span class="footer-brand">App by Poksham - Hak Cipta Terpelihara</span>
+            <span id="footerDisclaimer">*Tarikh Hijrah &amp; cuti keagamaan tertakluk kepada pengumuman rasmi JAKIM / MUIS.</span>
           </footer>
         </div>
       </main>
@@ -1277,9 +1316,6 @@
     (function () {
       'use strict';
 
-      // ============================================================
-      // 1. DATA & CONSTANTS
-      // ============================================================
       var YEAR = 2027;
 
       var MONTHS_MS = [
@@ -1302,6 +1338,7 @@
         'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
       ];
 
+      // Week starts on MONDAY
       var WEEKDAYS = [
         { rumi: 'ISNIN',  jawi: 'اثنين', cls: '' },
         { rumi: 'SELASA', jawi: 'ثلاث',  cls: '' },
@@ -1362,26 +1399,19 @@
 
       // Base Friday prayer times: [Subuh, Syuruk, Zohor, Asar, Maghrib, Isyak]
       var BASE_PRAYER_TIMES = {
-        kl:           ['06:04', '07:17', '13:20', '16:40', '19:20', '20:32'],
-        shah_alam:    ['06:05', '07:18', '13:21', '16:41', '19:21', '20:33'],
-        jb:           ['05:56', '07:09', '13:13', '16:33', '19:14', '20:26'],
-        george_town:  ['06:14', '07:26', '13:26', '16:46', '19:26', '20:38'],
-        ipoh:         ['06:10', '07:22', '13:23', '16:43', '19:23', '20:35'],
-        seremban:     ['06:03', '07:16', '13:19', '16:39', '19:19', '20:31'],
-        melaka:       ['06:01', '07:14', '13:17', '16:37', '19:17', '20:29'],
-        kuantan:      ['05:58', '07:11', '13:14', '16:34', '19:15', '20:27'],
-        k_terengganu: ['06:01', '07:13', '13:16', '16:36', '19:16', '20:28'],
-        kota_bharu:   ['06:02', '07:14', '13:17', '16:37', '19:17', '20:29'],
-        alor_setar:   ['06:16', '07:27', '13:26', '16:46', '19:26', '20:38'],
-        kangar:       ['06:18', '07:29', '13:28', '16:48', '19:28', '20:40'],
-        kuching:      ['05:29', '06:42', '12:46', '16:08', '18:45', '19:58'],
-        kk:           ['05:11', '06:24', '12:21', '15:42', '18:14', '19:28'],
-        sg:           ['05:55', '07:08', '13:12', '16:32', '19:13', '20:25']
+        kl:         ['06:04', '07:17', '13:20', '16:40', '19:20', '20:32'],
+        shah_alam:  ['06:05', '07:18', '13:21', '16:41', '19:21', '20:33'],
+        jb:         ['05:56', '07:09', '13:13', '16:33', '19:14', '20:26'],
+        kuantan:    ['05:58', '07:11', '13:14', '16:34', '19:15', '20:27'],
+        kota_bharu: ['06:02', '07:14', '13:17', '16:37', '19:17', '20:29'],
+        kuching:    ['05:29', '06:42', '12:46', '16:08', '18:45', '19:58'],
+        kk:         ['05:11', '06:24', '12:21', '15:42', '18:14', '19:28'],
+        sg:         ['05:55', '07:08', '13:12', '16:32', '19:13', '20:25']
       };
 
       var MONTH_OFFSET = [0, 2, -3, -9, -12, -10, -6, -8, -14, -20, -18, -8];
 
-      // Curated Daily Hadith collection (for offline/CORS-safe display with MyHadith JAKIM link)
+      // Curated Daily Hadith collection
       var HADITH_LIST = [
         {
           ar: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى',
@@ -1435,9 +1465,6 @@
         }
       ];
 
-      // ============================================================
-      // 2. STATE
-      // ============================================================
       var state = {
         month: 0,
         script: 'rumi',
@@ -1446,9 +1473,6 @@
         animating: false
       };
 
-      // ============================================================
-      // 3. HELPER FUNCTIONS
-      // ============================================================
       function toArabicDigits(value) {
         var map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
         return String(value).replace(/\d/g, function (d) { return map[Number(d)]; });
@@ -1512,9 +1536,6 @@
         return HADITH_LIST[Math.abs(dayOfYear) % HADITH_LIST.length];
       }
 
-      // ============================================================
-      // 4. DOM REFERENCES
-      // ============================================================
       var el = {
         prevBtn: document.getElementById('prevBtn'),
         nextBtn: document.getElementById('nextBtn'),
@@ -1535,7 +1556,6 @@
         prayerTableBody: document.getElementById('prayerTableBody'),
         prayerNote: document.getElementById('prayerNote'),
         calendarCard: document.getElementById('calendarCard'),
-        calKicker: document.getElementById('calKicker'),
         calMonthTitle: document.getElementById('calMonthTitle'),
         calHijriRange: document.getElementById('calHijriRange'),
         weekdayRow: document.getElementById('weekdayRow'),
@@ -1550,9 +1570,6 @@
         modalCloseBtn: document.getElementById('modalCloseBtn')
       };
 
-      // ============================================================
-      // 5. RENDER FUNCTIONS
-      // ============================================================
       function populateMonthSelect() {
         el.monthSelect.innerHTML = '';
         for (var i = 0; i < 12; i++) {
@@ -1625,6 +1642,10 @@
           el.installLabel.textContent = isJawi ? 'ڤاسڠ' : 'Pasang App';
         }
 
+        el.calMonthTitle.textContent = (isJawi ? MONTHS_JAWI[month] : MONTHS_MS[month]) + ' ' +
+          (isJawi ? toArabicDigits(YEAR) : YEAR);
+        el.calMonthTitle.className = 'cal-month-title' + (isJawi ? ' font-jawi' : '');
+
         var firstDay = new Date(YEAR, month, 1);
         var lastDay = new Date(YEAR, month + 1, 0);
         var hStart = getHijriDate(firstDay);
@@ -1657,7 +1678,7 @@
             (isJawi ? wd.jawi : wd.rumi) + '</div>';
         }).join('');
 
-        var firstDayMondayBased = (firstDay.getDay() + 6) % 7; // Isnin = 0, ..., Ahad = 6
+        var firstDayMondayBased = (firstDay.getDay() + 6) % 7;
         var daysInMonth = lastDay.getDate();
         var prevMonthDays = new Date(YEAR, month, 0).getDate();
         var totalCells = Math.ceil((firstDayMondayBased + daysInMonth) / 7) * 7;
@@ -1779,9 +1800,6 @@
         renderPrayerTable();
       }
 
-      // ============================================================
-      // 6. MODAL (WITH DAILY HADITH & MYHADITH JAKIM LINK)
-      // ============================================================
       function openModal(dt, hd, events) {
         var isJawi = state.script === 'jawi';
         var dayName = WEEKDAYS[(dt.getDay() + 6) % 7];
@@ -1832,9 +1850,6 @@
         el.dateModal.classList.remove('open');
       }
 
-      // ============================================================
-      // 7. 3D FLIP TRANSITION & EVENT LISTENERS
-      // ============================================================
       function goToMonth(target) {
         if (target < 0 || target > 11 || target === state.month || state.animating) return;
         var isNext = target > state.month;
@@ -1892,12 +1907,9 @@
         if (e.key === 'Escape') closeModal();
       });
 
-      // Render immediately on load
       renderCalendar();
 
-      // ============================================================
-      // 8. PWA INSTALL PROMPT (beforeinstallprompt)
-      // ============================================================
+      // PWA Install Prompt
       var deferredPrompt = null;
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
@@ -1931,7 +1943,9 @@
   </script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
     }
   </script>
 </body>
