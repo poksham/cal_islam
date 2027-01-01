@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T4TV5Z32');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kalendar 2027" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Kalendar Islam &amp; Umum 2027 - Malaysia &amp; Singapura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-950: #064e3b;
+      --emerald-900: #0b5d46;
+      --emerald-800: #0f7054;
+      --emerald-700: #138464;
+      --emerald-100: #e3f5ef;
+      --emerald-50: #f2fbf8;
+      --gold-600: #b8860b;
+      --gold-500: #d4af37;
+      --gold-100: #fdf5dc;
+      --friday-bg: #fff3e0;
+      --friday-head: #c2410c;
+      --sunday-text: #b91c1c;
+      --saturday-text: #1d4ed8;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-md: 0 8px 24px rgba(6, 78, 59, 0.14);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate-900);
+      background-color: #eef3f1;
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(11, 93, 70, 0.06) 2px, transparent 2px),
+        radial-gradient(circle at 0px 0px, rgba(212, 175, 55, 0.07) 1.5px, transparent 1.5px);
+      background-size: 40px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-jawi {
+      font-family: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    /* ==================== TOP CONTROLS BAR (EXACTLY 2 COMPACT ROWS) ==================== */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .arrow-btn {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border: none;
+      border-radius: 10px;
+      background: var(--emerald-900);
+      color: #ffffff;
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      background: var(--emerald-800);
+    }
+
+    .arrow-btn:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .month-select {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 2px solid var(--emerald-900);
+      background: var(--emerald-50);
+      color: var(--emerald-950);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tools-group {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .seg-btn {
+      flex: 1 1 auto;
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--emerald-900);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    .seg-btn.font-jawi {
+      font-size: 15px;
+      line-height: 1;
+      padding: 4px 10px;
+    }
+
+    .print-btn {
+      height: 38px;
+      flex: 0 0 auto;
+      padding: 0 12px;
+      border: 1px solid var(--gold-600);
+      border-radius: 10px;
+      background: var(--gold-500);
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .print-btn:active {
+      transform: scale(0.96);
+    }
+
+    .install-btn {
+      display: none;
+      height: 38px;
+      flex: 0 0 auto;
+      padding: 0 11px;
+      border: 1px solid var(--emerald-950);
+      border-radius: 10px;
+      background: var(--emerald-100);
+      color: var(--emerald-950);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .install-btn.show {
+      display: inline-flex;
+    }
+
+    .install-btn:hover {
+      background: #c8ece0;
+    }
+
+    .install-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 480px) {
+      .print-btn {
+        width: 38px;
+        padding: 0;
+      }
+      #printLabel {
+        display: none;
+      }
+      .install-btn {
+        padding: 0 8px;
+        font-size: 11px;
+      }
+      .seg-btn {
+        font-size: 11.5px;
+        padding: 6px 4px;
+      }
+    }
+
+    /* ==================== RESPONSIVE 2-COLUMN / SWAP LAYOUT ==================== */
+    .main-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* Mobile / Portrait (9:16): Calendar on TOP, Prayer Times at BOTTOM */
+    .calendar-panel {
+      order: 1;
+      width: 100%;
+      min-width: 0;
+      perspective: 1400px;
+    }
+
+    .prayer-panel {
+      order: 2;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* PC / Landscape: Prayer Times on LEFT, Calendar on RIGHT */
+    @media (min-width: 1024px), (orientation: landscape) and (min-width: 768px) {
+      .main-layout {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .prayer-panel {
+        order: 1;
+        flex: 0 0 315px;
+        width: 315px;
+      }
+      .calendar-panel {
+        order: 2;
+        flex: 1 1 auto;
+      }
+    }
+
+    /* ==================== PRAYER TIMES CARD ==================== */
+    .prayer-card {
+      background: linear-gradient(170deg, var(--emerald-950) 0%, var(--emerald-900) 65%, #0c4d49 100%);
+      color: #ffffff;
+      border: 3px solid var(--emerald-950);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prayer-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .prayer-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      flex-shrink: 0;
+    }
+
+    .prayer-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f9d976;
+      line-height: 1.25;
+    }
+
+    .prayer-title.font-jawi {
+      font-size: 20px;
+      text-transform: none;
+      letter-spacing: 0;
+      width: 100%;
+    }
+
+    .city-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b7e4d5;
+      margin-bottom: 4px;
+    }
+
+    .city-label.font-jawi {
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .city-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(6, 78, 59, 0.92);
+      color: #fef3c7;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .prayer-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(4, 38, 29, 0.55);
+    }
+
+    .prayer-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      text-align: center;
+      font-size: 10.5px;
+    }
+
+    .prayer-table th {
+      background: rgba(212, 175, 55, 0.22);
+      color: #fde68a;
+      font-weight: 700;
+      padding: 7px 1px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 9px;
+      letter-spacing: 0.01em;
+    }
+
+    .prayer-table th.font-jawi {
+      font-size: 12.5px;
+      padding: 5px 1px;
+    }
+
+    .prayer-table td {
+      padding: 7px 1px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      color: #f8fafc;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prayer-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .prayer-table td.fri-date {
+      color: #fcd34d;
+      font-weight: 800;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .prayer-note {
+      margin: auto 0 0 0;
+      padding-top: 12px;
+      font-size: 10px;
+      line-height: 1.45;
+      color: rgba(209, 250, 229, 0.85);
+      text-align: center;
+    }
+
+    .prayer-note.font-jawi {
+      font-size: 13px;
+    }
+
+    /* ==================== CALENDAR CARD & 3D PAGE FLIP ==================== */
+    .calendar-card {
+      background: #ffffff;
+      border: 3px solid var(--emerald-950);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease;
+    }
+
+    .calendar-card.flip-out-next {
+      transform: rotateY(-18deg) scale(0.97);
+      opacity: 0;
+    }
+
+    .calendar-card.flip-in-next {
+      transform: rotateY(18deg) scale(0.97);
+      opacity: 0;
+    }
+
+    .calendar-card.flip-out-prev {
+      transform: rotateY(18deg) scale(0.97);
+      opacity: 0;
+    }
+
+    .calendar-card.flip-in-prev {
+      transform: rotateY(-18deg) scale(0.97);
+      opacity: 0;
+    }
+
+    /* Mosque Wall Calendar Binding Bar */
+    .binding-bar {
+      height: 12px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 24px;
+    }
+
+    .binding-ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e2e8f0, #64748b);
+    }
+
+    /* Header Banner */
+    .cal-header {
+      background: linear-gradient(125deg, var(--emerald-950) 0%, var(--emerald-900) 60%, #0b5d56 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .cal-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .cal-header-left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    .cal-header-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .cal-kicker {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 999px;
+      padding: 3px 8px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .cal-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(209, 250, 229, 0.85);
+      padding-left: 2px;
+    }
+
+    .cal-month-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .cal-hijri-range {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f9d976;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .cal-hijri-range.font-jawi {
+      font-size: 18px;
+    }
+
+    @media (max-width: 390px) {
+      .cal-header {
+        padding: 10px 10px;
+        gap: 6px;
+      }
+      .cal-kicker {
+        font-size: 7.5px;
+        padding: 2px 6px;
+        letter-spacing: 0.03em;
+      }
+      .cal-month-title {
+        font-size: 18px;
+      }
+      .cal-hijri-range {
+        font-size: 11px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .cal-header {
+        padding: 18px 22px;
+      }
+      .cal-kicker {
+        font-size: 10.5px;
+        padding: 3px 10px;
+      }
+      .cal-emblem {
+        font-size: 11.5px;
+      }
+      .cal-month-title {
+        font-size: 32px;
+      }
+      .cal-hijri-range {
+        font-size: 17px;
+      }
+      .cal-hijri-range.font-jawi {
+        font-size: 24px;
+      }
+    }
+
+    /* ==================== 7-COLUMN CALENDAR GRID ==================== */
+    .weekday-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      width: 100%;
+      background: var(--emerald-900);
+      border-bottom: 2px solid var(--emerald-950);
+    }
+
+    .weekday-cell {
+      padding: 7px 1px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .weekday-cell:last-child {
+      border-right: none;
+    }
+
+    .weekday-cell.sun { background: #991b1b; }
+    .weekday-cell.fri { background: var(--friday-head); }
+    .weekday-cell.sat { background: #1e40af; }
+
+    .weekday-cell.font-jawi {
+      font-size: 14px;
+      letter-spacing: 0;
+      padding: 5px 1px;
+    }
+
+    @media (max-width: 480px) {
+      .weekday-cell {
+        font-size: 8.5px;
+        letter-spacing: -0.02em;
+        padding: 6px 0;
+      }
+      .weekday-cell.font-jawi {
+        font-size: 12.5px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .weekday-cell {
+        font-size: 12px;
+        padding: 9px 4px;
+        letter-spacing: 0.03em;
+      }
+      .weekday-cell.font-jawi {
+        font-size: 18px;
+      }
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      width: 100%;
+      background: var(--slate-200);
+      gap: 1px;
+    }
+
+    .day-cell {
+      background: #ffffff;
+      min-height: 70px;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.15s ease;
+    }
+
+    .day-cell:hover {
+      background: var(--emerald-50);
+    }
+
+    .day-cell.other-month {
+      background: #f8fafc;
+      opacity: 0.48;
+    }
+
+    .day-cell.friday {
+      background: var(--friday-bg);
+    }
+
+    .day-cell.friday:hover {
+      background: #ffe8c7;
+    }
+
+    .day-cell.is-today {
+      outline: 2px solid var(--gold-500);
+      outline-offset: -2px;
+      z-index: 2;
+    }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      min-height: 14px;
+    }
+
+    .hijri-text {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--emerald-900);
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hijri-text.font-jawi {
+      font-size: 10px;
+    }
+
+    .day-cell.other-month .hijri-text {
+      color: var(--slate-500);
+    }
+
+    .new-month-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--emerald-700);
+      flex-shrink: 0;
+    }
+
+    .greg-num {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--slate-900);
+      text-align: center;
+      margin: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .greg-num.sun { color: var(--sunday-text); }
+    .greg-num.fri { color: #9a3412; }
+    .greg-num.sat { color: var(--saturday-text); }
+    .day-cell.other-month .greg-num { color: #94a3b8; }
+
+    .event-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .event-pill {
+      font-size: 7.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      padding: 2px 3px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid transparent;
+    }
+
+    .event-pill.islam {
+      background: var(--emerald-900);
+      color: #ffffff;
+      border-color: var(--emerald-950);
+    }
+
+    .event-pill.public {
+      background: #fbbf24;
+      color: #1e293b;
+      border-color: #d97706;
+    }
+
+    @media (min-width: 640px) {
+      .day-cell {
+        min-height: 98px;
+        padding: 7px 6px;
+      }
+      .hijri-text {
+        font-size: 10.5px;
+      }
+      .hijri-text.font-jawi {
+        font-size: 13.5px;
+      }
+      .greg-num {
+        font-size: 28px;
+        text-align: left;
+      }
+      .event-pill {
+        font-size: 9.5px;
+        padding: 2px 5px;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+    }
+
+    /* ==================== LEGEND & MONTHLY EVENTS ==================== */
+    .cal-legend-bar {
+      background: #f8fafc;
+      border-top: 2px solid rgba(11, 93, 70, 0.2);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-title {
+      margin: 0 0 6px 0;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--emerald-950);
+    }
+
+    .legend-title.font-jawi {
+      font-size: 15px;
+      text-transform: none;
+      letter-spacing: 0;
+      text-align: right;
+    }
+
+    .holiday-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .h-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .h-chip.islam {
+      background: var(--emerald-100);
+      color: var(--emerald-950);
+      border-color: #9dd4c2;
+    }
+
+    .h-chip.public {
+      background: var(--gold-100);
+      color: #78350f;
+      border-color: #fcd34d;
+    }
+
+    .h-chip-date {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .color-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-700);
+      padding-top: 8px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .key-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .app-footer {
+      background: var(--emerald-950);
+      color: #d1fae5;
+      padding: 10px 14px;
+      font-size: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .footer-brand {
+      color: #fcd34d;
+      font-weight: 800;
+    }
+
+    /* ==================== DATE DETAIL & HADITH MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 78, 59, 0.6);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--emerald-900);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      background: linear-gradient(120deg, var(--emerald-950), var(--emerald-900));
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold-500);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+    }
+
+    .modal-date-greg {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin: 0 0 2px 0;
+    }
+
+    .modal-date-hijri {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--emerald-800);
+      margin: 0 0 12px 0;
+    }
+
+    .modal-event-item {
+      padding: 8px 11px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-event-item.islam {
+      background: var(--emerald-100);
+      color: var(--emerald-950);
+      border-left: 4px solid var(--emerald-900);
+    }
+
+    .modal-event-item.public {
+      background: var(--gold-100);
+      color: #78350f;
+      border-left: 4px solid var(--gold-500);
+    }
+
+    .hadith-card {
+      margin-top: 14px;
+      background: linear-gradient(180deg, #f3faf7 0%, #ffffff 100%);
+      border: 1px solid #b6dfd1;
+      border-top: 3px solid var(--gold-500);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .hadith-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-950);
+      background: var(--gold-100);
+      border: 1px solid #f0d060;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hadith-arabic {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 20px;
+      line-height: 1.9;
+      text-align: right;
+      direction: rtl;
+      color: var(--emerald-950);
+      margin: 4px 0 10px 0;
+    }
+
+    .hadith-translation {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--slate-700);
+      margin: 0 0 8px 0;
+    }
+
+    .hadith-source {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald-900);
+      margin: 0 0 12px 0;
+    }
+
+    .myhadith-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--emerald-900);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .myhadith-link:hover {
+      background: var(--emerald-950);
+    }
+
+    /* ==================== PRINT STYLES ==================== */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .main-layout {
+        flex-direction: row !important;
+        gap: 10px !important;
+      }
+      .prayer-panel {
+        order: 1 !important;
+        width: 280px !important;
+        flex: 0 0 280px !important;
+      }
+      .calendar-panel {
+        order: 2 !important;
+        flex: 1 1 auto !important;
+      }
+      .calendar-card, .prayer-card {
+        box-shadow: none !important;
+      }
+      .day-cell {
+        min-height: 76px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4TV5Z32"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="app-shell">
+    <!-- Top Controls Bar (Compact 2-Row Layout) -->
+    <div class="controls-bar no-print">
+      <!-- Row 1: Previous, Month Select, Next, Print -->
+      <div class="nav-group">
+        <button id="prevBtn" class="arrow-btn" type="button" aria-label="Bulan Sebelum">‹</button>
+        <select id="monthSelect" class="month-select" aria-label="Pilih Bulan"></select>
+        <button id="nextBtn" class="arrow-btn" type="button" aria-label="Bulan Berikut">›</button>
+        <button id="printBtn" class="print-btn" type="button" aria-label="Cetak Kalendar">
+          <span aria-hidden="true">🖨</span>
+          <span id="printLabel">Cetak</span>
+        </button>
+        <button id="installBtn" class="install-btn" type="button" aria-label="Pasang Aplikasi">
+          <span aria-hidden="true">📲</span>
+          <span id="installLabel">Pasang App</span>
+        </button>
+      </div>
+
+      <!-- Row 2: Rumi/Jawi Toggle & Country Filter -->
+      <div class="tools-group">
+        <div class="segmented" role="group" aria-label="Pilihan Tulisan">
+          <button id="scriptRumiBtn" class="seg-btn active" type="button">Rumi</button>
+          <button id="scriptJawiBtn" class="seg-btn font-jawi" type="button">جاوي</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Penapis Negara">
+          <button id="filterAllBtn" class="seg-btn active" type="button">MY &amp; SG</button>
+          <button id="filterMyBtn" class="seg-btn" type="button">MY</button>
+          <button id="filterSgBtn" class="seg-btn" type="button">SG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 2-Column (Desktop) / Swap (Mobile) Layout -->
+    <div class="main-layout">
+      <!-- LEFT (Desktop) / BOTTOM (Mobile): Jadual Waktu Solat Hari Jumaat -->
+      <aside class="prayer-panel">
+        <div class="prayer-card">
+          <div class="prayer-title-row">
+            <span class="prayer-dot" aria-hidden="true"></span>
+            <h2 id="prayerTitle" class="prayer-title">Jadual Waktu Solat Hari Jumaat</h2>
+          </div>
+
+          <label id="cityLabel" class="city-label" for="citySelect">Pilih Bandar / Zon:</label>
+          <select id="citySelect" class="city-select">
+            <option value="kl">Kuala Lumpur / Putrajaya</option>
+            <option value="shah_alam">Shah Alam (Selangor)</option>
+            <option value="jb">Johor Bahru (Johor)</option>
+            <option value="george_town">George Town (Pulau Pinang)</option>
+            <option value="ipoh">Ipoh (Perak)</option>
+            <option value="seremban">Seremban (Negeri Sembilan)</option>
+            <option value="melaka">Bandar Melaka (Melaka)</option>
+            <option value="kuantan">Kuantan (Pahang)</option>
+            <option value="k_terengganu">Kuala Terengganu</option>
+            <option value="kota_bharu">Kota Bharu (Kelantan)</option>
+            <option value="alor_setar">Alor Setar (Kedah)</option>
+            <option value="kangar">Kangar (Perlis)</option>
+            <option value="kuching">Kuching (Sarawak)</option>
+            <option value="kk">Kota Kinabalu (Sabah)</option>
+            <option value="sg">Singapura (SG)</option>
+          </select>
+
+          <div class="prayer-table-wrap">
+            <table class="prayer-table" aria-label="Jadual Waktu Solat Hari Jumaat">
+              <thead id="prayerTableHead"></thead>
+              <tbody id="prayerTableBody"></tbody>
+            </table>
+          </div>
+
+          <p id="prayerNote" class="prayer-note">
+            *Anggaran waktu solat hari Jumaat bagi setiap minggu bulan ini. Sila rujuk JAKIM / MUIS untuk waktu rasmi.
+          </p>
+        </div>
+      </aside>
+
+      <!-- RIGHT (Desktop) / TOP (Mobile): 7-Column Calendar -->
+      <main class="calendar-panel">
+        <div id="calendarCard" class="calendar-card">
+          <div class="binding-bar no-print" aria-hidden="true">
+            <span class="binding-ring"></span>
+            <span class="binding-ring"></span>
+            <span class="binding-ring"></span>
+            <span class="binding-ring"></span>
+            <span class="binding-ring"></span>
+            <span class="binding-ring"></span>
+            <span class="binding-ring"></span>
+          </div>
+
+          <header class="cal-header">
+            <div class="cal-header-left">
+              <span id="calKicker" class="cal-kicker">TAKWIM ISLAM &amp; UMUM • MY &amp; SG</span>
+              <span class="cal-emblem" aria-hidden="true">🌙 1448H – 1449H</span>
+            </div>
+            <div class="cal-header-right">
+              <h1 id="calMonthTitle" class="cal-month-title">JANUARI 2027</h1>
+              <div id="calHijriRange" class="cal-hijri-range">Rejab – Syaaban 1448H</div>
+            </div>
+          </header>
+
+          <div id="weekdayRow" class="weekday-row" role="row"></div>
+          <div id="calendarGrid" class="cal-grid" role="grid"></div>
+
+          <section class="cal-legend-bar">
+            <div>
+              <h3 id="eventsTitle" class="legend-title">Peristiwa &amp; Cuti Umum Bulan Ini</h3>
+              <div id="holidayChips" class="holiday-chips"></div>
+            </div>
+            <div class="color-key" id="colorKey"></div>
+          </section>
+
+          <footer class="app-footer">
+            <span id="footerDisclaimer">*Tarikh Hijrah &amp; cuti keagamaan tertakluk kepada pengumuman rasmi JAKIM / MUIS.</span>
+            <span class="footer-brand">App by Poksham - Hak Cipta Terpelihara</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Date Detail & Daily Hadith Modal -->
+  <div id="dateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">Maklumat Tarikh &amp; Hadis Harian</strong>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. DATA & CONSTANTS
+      // ============================================================
+      var YEAR = 2027;
+
+      var MONTHS_MS = [
+        'JANUARI', 'FEBRUARI', 'MAC', 'APRIL', 'MEI', 'JUN',
+        'JULAI', 'OGOS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DISEMBER'
+      ];
+
+      var MONTHS_JAWI = [
+        'جانواري', 'فيبرواري', 'مچ', 'اڤريل', 'مي', 'جون',
+        'جولاي', 'اوڬوس', 'سيڤتيمبر', 'اوكتوبر', 'نوۏيمبر', 'ديسيمبر'
+      ];
+
+      var HIJRI_MS = [
+        '', 'Muharram', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jamadilawal', 'Jamadilakhir',
+        'Rejab', 'Syaaban', 'Ramadan', 'Syawal', 'Zulkaedah', 'Zulhijjah'
+      ];
+
+      var HIJRI_AR = [
+        '', 'محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
+        'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
+      ];
+
+      var WEEKDAYS = [
+        { rumi: 'ISNIN',  jawi: 'اثنين', cls: '' },
+        { rumi: 'SELASA', jawi: 'ثلاث',  cls: '' },
+        { rumi: 'RABU',   jawi: 'رابو',  cls: '' },
+        { rumi: 'KHAMIS', jawi: 'خميس',  cls: '' },
+        { rumi: 'JUMAAT', jawi: 'جمعة',  cls: 'fri' },
+        { rumi: 'SABTU',  jawi: 'سبتو',  cls: 'sat' },
+        { rumi: 'AHAD',   jawi: 'احد',   cls: 'sun' }
+      ];
+
+      // Anchor: 1 Jan 2027 (Friday) = 23 Rejab 1448H
+      var HIJRI_MONTHS_SEQ = [
+        { y: 1448, m: 7,  len: 30 },
+        { y: 1448, m: 8,  len: 30 },
+        { y: 1448, m: 9,  len: 30 },
+        { y: 1448, m: 10, len: 29 },
+        { y: 1448, m: 11, len: 30 },
+        { y: 1448, m: 12, len: 29 },
+        { y: 1449, m: 1,  len: 30 },
+        { y: 1449, m: 2,  len: 30 },
+        { y: 1449, m: 3,  len: 30 },
+        { y: 1449, m: 4,  len: 29 },
+        { y: 1449, m: 5,  len: 30 },
+        { y: 1449, m: 6,  len: 29 },
+        { y: 1449, m: 7,  len: 30 },
+        { y: 1449, m: 8,  len: 30 }
+      ];
+
+      var HOLIDAYS_2027 = {
+        '2027-01-01': [{ title: 'Tahun Baru 2027', type: 'public', country: 'ALL' }],
+        '2027-01-05': [{ title: 'Israk & Mikraj (1448H)', type: 'islam', country: 'MY' }],
+        '2027-01-14': [{ title: 'Keputeraan YDPB N. Sembilan', type: 'public', country: 'MY' }],
+        '2027-01-22': [{ title: 'Hari Thaipusam', type: 'public', country: 'MY' }],
+        '2027-01-23': [{ title: 'Nisfu Syaaban', type: 'islam', country: 'ALL' }],
+        '2027-02-01': [{ title: 'Hari Wilayah Persekutuan', type: 'public', country: 'MY' }],
+        '2027-02-06': [{ title: 'Tahun Baru Cina', type: 'public', country: 'ALL' }],
+        '2027-02-07': [{ title: 'Tahun Baru Cina (Hari ke-2)', type: 'public', country: 'ALL' }],
+        '2027-02-08': [{ title: 'Awal Ramadan 1448H', type: 'islam', country: 'ALL' }],
+        '2027-02-24': [{ title: 'Nuzul Al-Quran', type: 'islam', country: 'MY' }],
+        '2027-03-10': [{ title: 'Hari Raya Aidilfitri', type: 'islam', country: 'ALL' }],
+        '2027-03-11': [{ title: 'Aidilfitri (Hari ke-2)', type: 'islam', country: 'MY' }],
+        '2027-03-26': [{ title: 'Good Friday', type: 'public', country: 'SG' }],
+        '2027-05-01': [{ title: 'Hari Pekerja', type: 'public', country: 'ALL' }],
+        '2027-05-16': [{ title: 'Hari Arafah', type: 'islam', country: 'ALL' }],
+        '2027-05-17': [{ title: 'Hari Raya Aidiladha', type: 'islam', country: 'ALL' }],
+        '2027-05-20': [{ title: 'Hari Wesak', type: 'public', country: 'ALL' }],
+        '2027-06-06': [{ title: 'Awal Muharram 1449H', type: 'islam', country: 'ALL' }],
+        '2027-06-07': [{ title: 'Keputeraan YDPA', type: 'public', country: 'MY' }],
+        '2027-06-15': [{ title: 'Hari Asyura (10 Muharram)', type: 'islam', country: 'ALL' }],
+        '2027-08-09': [{ title: 'Hari Kebangsaan Singapura', type: 'public', country: 'SG' }],
+        '2027-08-15': [{ title: 'Maulidur Rasul 1449H', type: 'islam', country: 'ALL' }],
+        '2027-08-31': [{ title: 'Hari Kebangsaan Malaysia', type: 'public', country: 'MY' }],
+        '2027-09-16': [{ title: 'Hari Malaysia', type: 'public', country: 'MY' }],
+        '2027-10-28': [{ title: 'Hari Deepavali', type: 'public', country: 'ALL' }],
+        '2027-12-25': [{ title: 'Hari Krismas', type: 'public', country: 'ALL' }],
+        '2027-12-26': [{ title: 'Israk & Mikraj 1449H', type: 'islam', country: 'MY' }]
+      };
+
+      // Base Friday prayer times: [Subuh, Syuruk, Zohor, Asar, Maghrib, Isyak]
+      var BASE_PRAYER_TIMES = {
+        kl:           ['06:04', '07:17', '13:20', '16:40', '19:20', '20:32'],
+        shah_alam:    ['06:05', '07:18', '13:21', '16:41', '19:21', '20:33'],
+        jb:           ['05:56', '07:09', '13:13', '16:33', '19:14', '20:26'],
+        george_town:  ['06:14', '07:26', '13:26', '16:46', '19:26', '20:38'],
+        ipoh:         ['06:10', '07:22', '13:23', '16:43', '19:23', '20:35'],
+        seremban:     ['06:03', '07:16', '13:19', '16:39', '19:19', '20:31'],
+        melaka:       ['06:01', '07:14', '13:17', '16:37', '19:17', '20:29'],
+        kuantan:      ['05:58', '07:11', '13:14', '16:34', '19:15', '20:27'],
+        k_terengganu: ['06:01', '07:13', '13:16', '16:36', '19:16', '20:28'],
+        kota_bharu:   ['06:02', '07:14', '13:17', '16:37', '19:17', '20:29'],
+        alor_setar:   ['06:16', '07:27', '13:26', '16:46', '19:26', '20:38'],
+        kangar:       ['06:18', '07:29', '13:28', '16:48', '19:28', '20:40'],
+        kuching:      ['05:29', '06:42', '12:46', '16:08', '18:45', '19:58'],
+        kk:           ['05:11', '06:24', '12:21', '15:42', '18:14', '19:28'],
+        sg:           ['05:55', '07:08', '13:12', '16:32', '19:13', '20:25']
+      };
+
+      var MONTH_OFFSET = [0, 2, -3, -9, -12, -10, -6, -8, -14, -20, -18, -8];
+
+      // Curated Daily Hadith collection (for offline/CORS-safe display with MyHadith JAKIM link)
+      var HADITH_LIST = [
+        {
+          ar: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى',
+          ms: 'Sesungguhnya setiap amalan itu bergantung pada niat, dan sesungguhnya bagi setiap orang itu apa yang dia niatkan.',
+          src: 'Riwayat al-Bukhari & Muslim'
+        },
+        {
+          ar: 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',
+          ms: 'Sebaik-baik kalian adalah orang yang mempelajari al-Quran dan mengajarkannya.',
+          src: 'Riwayat al-Bukhari'
+        },
+        {
+          ar: 'الدِّينُ النَّصِيحَةُ',
+          ms: 'Agama itu adalah nasihat (ketulusan dan keikhlasan).',
+          src: 'Riwayat Muslim'
+        },
+        {
+          ar: 'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',
+          ms: 'Senyumanmu di hadapan saudaramu adalah satu sedekah buatmu.',
+          src: 'Riwayat at-Tirmizi'
+        },
+        {
+          ar: 'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
+          ms: 'Barangsiapa yang beriman kepada Allah dan hari akhirat, hendaklah dia berkata yang baik atau diam.',
+          src: 'Riwayat al-Bukhari & Muslim'
+        },
+        {
+          ar: 'لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',
+          ms: 'Tidak sempurna iman seseorang di antara kalian sehingga dia mengasihi saudaranya sebagaimana dia mengasihi dirinya sendiri.',
+          src: 'Riwayat al-Bukhari & Muslim'
+        },
+        {
+          ar: 'الطُّهُورُ شَطْرُ الإِيمَانِ',
+          ms: 'Kebersihan (kesucian) itu adalah sebahagian daripada iman.',
+          src: 'Riwayat Muslim'
+        },
+        {
+          ar: 'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',
+          ms: 'Barangsiapa menempuh suatu jalan untuk mencari ilmu, nescaya Allah memudahkan baginya jalan menuju syurga.',
+          src: 'Riwayat Muslim'
+        },
+        {
+          ar: 'اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا',
+          ms: 'Bertakwalah kepada Allah di mana sahaja kamu berada, dan iringilah keburukan dengan kebaikan, nescaya ia akan menghapuskannya.',
+          src: 'Riwayat at-Tirmizi'
+        },
+        {
+          ar: 'يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا',
+          ms: 'Permudahkanlah dan jangan menyukarkan, berilah khabar gembira dan jangan membuat orang menjauh.',
+          src: 'Riwayat al-Bukhari & Muslim'
+        }
+      ];
+
+      // ============================================================
+      // 2. STATE
+      // ============================================================
+      var state = {
+        month: 0,
+        script: 'rumi',
+        filter: 'ALL',
+        city: 'kl',
+        animating: false
+      };
+
+      // ============================================================
+      // 3. HELPER FUNCTIONS
+      // ============================================================
+      function toArabicDigits(value) {
+        var map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        return String(value).replace(/\d/g, function (d) { return map[Number(d)]; });
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function addMinutes(hhmm, delta) {
+        var parts = hhmm.split(':');
+        var total = Number(parts[0]) * 60 + Number(parts[1]) + delta;
+        total = ((total % 1440) + 1440) % 1440;
+        var h = Math.floor(total / 60);
+        var m = total % 60;
+        return pad2(h) + ':' + pad2(m);
+      }
+
+      function getHijriDate(dateObj) {
+        var anchor = new Date(2027, 0, 1);
+        var current = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        var diffDays = Math.round((current.getTime() - anchor.getTime()) / 86400000);
+        var hDay = 23 + diffDays;
+        if (hDay < 1) {
+          return { d: 30 + hDay, m: 7, y: 1448 };
+        }
+        var idx = 0;
+        while (idx < HIJRI_MONTHS_SEQ.length && hDay > HIJRI_MONTHS_SEQ[idx].len) {
+          hDay -= HIJRI_MONTHS_SEQ[idx].len;
+          idx += 1;
+        }
+        var entry = HIJRI_MONTHS_SEQ[Math.min(idx, HIJRI_MONTHS_SEQ.length - 1)];
+        return { d: hDay, m: entry.m, y: entry.y };
+      }
+
+      function getDateKey(d) {
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+
+      function getFilteredEvents(dateKey) {
+        var list = HOLIDAYS_2027[dateKey] || [];
+        return list.filter(function (ev) {
+          return state.filter === 'ALL' || ev.country === 'ALL' || ev.country === state.filter;
+        });
+      }
+
+      function getFridaysInMonth(monthIdx) {
+        var fridays = [];
+        var daysInMonth = new Date(YEAR, monthIdx + 1, 0).getDate();
+        for (var d = 1; d <= daysInMonth; d++) {
+          var dt = new Date(YEAR, monthIdx, d);
+          if (dt.getDay() === 5) fridays.push(d);
+        }
+        return fridays;
+      }
+
+      function getDailyHadith(dt) {
+        var start = new Date(dt.getFullYear(), 0, 0);
+        var diff = dt - start;
+        var dayOfYear = Math.floor(diff / 86400000);
+        return HADITH_LIST[Math.abs(dayOfYear) % HADITH_LIST.length];
+      }
+
+      // ============================================================
+      // 4. DOM REFERENCES
+      // ============================================================
+      var el = {
+        prevBtn: document.getElementById('prevBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+        monthSelect: document.getElementById('monthSelect'),
+        scriptRumiBtn: document.getElementById('scriptRumiBtn'),
+        scriptJawiBtn: document.getElementById('scriptJawiBtn'),
+        filterAllBtn: document.getElementById('filterAllBtn'),
+        filterMyBtn: document.getElementById('filterMyBtn'),
+        filterSgBtn: document.getElementById('filterSgBtn'),
+        printBtn: document.getElementById('printBtn'),
+        printLabel: document.getElementById('printLabel'),
+        installBtn: document.getElementById('installBtn'),
+        installLabel: document.getElementById('installLabel'),
+        citySelect: document.getElementById('citySelect'),
+        cityLabel: document.getElementById('cityLabel'),
+        prayerTitle: document.getElementById('prayerTitle'),
+        prayerTableHead: document.getElementById('prayerTableHead'),
+        prayerTableBody: document.getElementById('prayerTableBody'),
+        prayerNote: document.getElementById('prayerNote'),
+        calendarCard: document.getElementById('calendarCard'),
+        calKicker: document.getElementById('calKicker'),
+        calMonthTitle: document.getElementById('calMonthTitle'),
+        calHijriRange: document.getElementById('calHijriRange'),
+        weekdayRow: document.getElementById('weekdayRow'),
+        calendarGrid: document.getElementById('calendarGrid'),
+        eventsTitle: document.getElementById('eventsTitle'),
+        holidayChips: document.getElementById('holidayChips'),
+        colorKey: document.getElementById('colorKey'),
+        footerDisclaimer: document.getElementById('footerDisclaimer'),
+        dateModal: document.getElementById('dateModal'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalBody: document.getElementById('modalBody'),
+        modalCloseBtn: document.getElementById('modalCloseBtn')
+      };
+
+      // ============================================================
+      // 5. RENDER FUNCTIONS
+      // ============================================================
+      function populateMonthSelect() {
+        el.monthSelect.innerHTML = '';
+        for (var i = 0; i < 12; i++) {
+          var opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = (state.script === 'jawi' ? MONTHS_JAWI[i] : MONTHS_MS[i]) + ' ' +
+            (state.script === 'jawi' ? toArabicDigits(YEAR) : YEAR);
+          if (i === state.month) opt.selected = true;
+          el.monthSelect.appendChild(opt);
+        }
+      }
+
+      function renderPrayerTable() {
+        var isJawi = state.script === 'jawi';
+        if (isJawi) {
+          el.prayerTitle.textContent = 'جدوال وقتو صلاة هاري جمعة';
+          el.prayerTitle.className = 'prayer-title font-jawi';
+          el.prayerTitle.dir = 'rtl';
+          el.cityLabel.textContent = 'ڤيليه بندر / زون:';
+          el.cityLabel.className = 'city-label font-jawi';
+          el.cityLabel.dir = 'rtl';
+          el.prayerNote.textContent = '*أڠڬرن وقتو صلاة هاري جمعة. سيلا روجوع JAKIM / MUIS اونتوق وقتو رسمي.';
+          el.prayerNote.className = 'prayer-note font-jawi';
+          el.prayerNote.dir = 'rtl';
+        } else {
+          el.prayerTitle.textContent = 'Jadual Waktu Solat Hari Jumaat';
+          el.prayerTitle.className = 'prayer-title';
+          el.prayerTitle.dir = 'ltr';
+          el.cityLabel.textContent = 'Pilih Bandar / Zon:';
+          el.cityLabel.className = 'city-label';
+          el.cityLabel.dir = 'ltr';
+          el.prayerNote.textContent = '*Anggaran waktu solat hari Jumaat bagi setiap minggu bulan ini. Sila rujuk JAKIM / MUIS untuk waktu rasmi.';
+          el.prayerNote.className = 'prayer-note';
+          el.prayerNote.dir = 'ltr';
+        }
+
+        var headers = isJawi
+          ? ['تاريخ', 'صبح', 'شروق', 'ظهر', 'عصر', 'مغرب', 'عشاء']
+          : ['TRKH', 'SBH', 'SYR', 'ZHR', 'ASR', 'MGB', 'ISY'];
+
+        el.prayerTableHead.innerHTML = '<tr>' + headers.map(function (h) {
+          return '<th class="' + (isJawi ? 'font-jawi' : '') + '">' + h + '</th>';
+        }).join('') + '</tr>';
+
+        var baseTimes = BASE_PRAYER_TIMES[state.city] || BASE_PRAYER_TIMES.kl;
+        var fridays = getFridaysInMonth(state.month);
+        var monthBaseOffset = MONTH_OFFSET[state.month];
+
+        el.prayerTableBody.innerHTML = fridays.map(function (day, idx) {
+          var weekDrift = idx - Math.floor(fridays.length / 2);
+          var dateText = isJawi ? toArabicDigits(pad2(day)) : pad2(day);
+          var cells = '<td class="fri-date' + (isJawi ? ' font-jawi' : '') + '">' + dateText + '</td>';
+          for (var t = 0; t < baseTimes.length; t++) {
+            var timeVal = addMinutes(baseTimes[t], monthBaseOffset + weekDrift);
+            cells += '<td class="' + (isJawi ? 'font-jawi' : '') + '">' +
+              (isJawi ? toArabicDigits(timeVal) : timeVal) + '</td>';
+          }
+          return '<tr>' + cells + '</tr>';
+        }).join('');
+      }
+
+      function renderCalendar() {
+        var isJawi = state.script === 'jawi';
+        var month = state.month;
+
+        el.prevBtn.disabled = month === 0;
+        el.nextBtn.disabled = month === 11;
+        el.printLabel.textContent = isJawi ? 'چيتق' : 'Cetak';
+        if (el.installLabel) {
+          el.installLabel.textContent = isJawi ? 'ڤاسڠ' : 'Pasang App';
+        }
+
+        var firstDay = new Date(YEAR, month, 1);
+        var lastDay = new Date(YEAR, month + 1, 0);
+        var hStart = getHijriDate(firstDay);
+        var hEnd = getHijriDate(lastDay);
+
+        if (isJawi) {
+          el.calHijriRange.className = 'cal-hijri-range font-jawi';
+          el.calHijriRange.dir = 'rtl';
+          if (hStart.m === hEnd.m) {
+            el.calHijriRange.textContent = HIJRI_AR[hStart.m] + ' ' + toArabicDigits(hStart.y) + ' هـ';
+          } else {
+            var yAr = hStart.y === hEnd.y
+              ? toArabicDigits(hEnd.y)
+              : toArabicDigits(hStart.y) + ' - ' + toArabicDigits(hEnd.y);
+            el.calHijriRange.textContent = HIJRI_AR[hStart.m] + ' | ' + HIJRI_AR[hEnd.m] + ' ' + yAr + ' هـ';
+          }
+        } else {
+          el.calHijriRange.className = 'cal-hijri-range';
+          el.calHijriRange.dir = 'ltr';
+          if (hStart.m === hEnd.m) {
+            el.calHijriRange.textContent = HIJRI_MS[hStart.m] + ' ' + hStart.y + 'H';
+          } else {
+            var yMs = hStart.y === hEnd.y ? hEnd.y + 'H' : hStart.y + '–' + hEnd.y + 'H';
+            el.calHijriRange.textContent = HIJRI_MS[hStart.m] + ' – ' + HIJRI_MS[hEnd.m] + ' ' + yMs;
+          }
+        }
+
+        el.weekdayRow.innerHTML = WEEKDAYS.map(function (wd) {
+          return '<div class="weekday-cell ' + wd.cls + (isJawi ? ' font-jawi' : '') + '">' +
+            (isJawi ? wd.jawi : wd.rumi) + '</div>';
+        }).join('');
+
+        var firstDayMondayBased = (firstDay.getDay() + 6) % 7; // Isnin = 0, ..., Ahad = 6
+        var daysInMonth = lastDay.getDate();
+        var prevMonthDays = new Date(YEAR, month, 0).getDate();
+        var totalCells = Math.ceil((firstDayMondayBased + daysInMonth) / 7) * 7;
+
+        var today = new Date();
+        var todayKey = getDateKey(today);
+        var monthlyEvents = [];
+
+        el.calendarGrid.innerHTML = '';
+
+        for (var i = 0; i < totalCells; i++) {
+          var col = i % 7;
+          var cellDate;
+          var isOther = false;
+
+          if (i < firstDayMondayBased) {
+            cellDate = new Date(YEAR, month - 1, prevMonthDays - firstDayMondayBased + i + 1);
+            isOther = true;
+          } else if (i >= firstDayMondayBased + daysInMonth) {
+            cellDate = new Date(YEAR, month + 1, i - (firstDayMondayBased + daysInMonth) + 1);
+            isOther = true;
+          } else {
+            cellDate = new Date(YEAR, month, i - firstDayMondayBased + 1);
+          }
+
+          var dateKey = getDateKey(cellDate);
+          var hDate = getHijriDate(cellDate);
+          var events = getFilteredEvents(dateKey);
+
+          if (!isOther && events.length > 0) {
+            events.forEach(function (ev) {
+              monthlyEvents.push({ day: cellDate.getDate(), title: ev.title, type: ev.type, country: ev.country });
+            });
+          }
+
+          var cell = document.createElement('div');
+          var cellClasses = ['day-cell'];
+          if (isOther) cellClasses.push('other-month');
+          if (col === 4 && !isOther) cellClasses.push('friday');
+          if (dateKey === todayKey) cellClasses.push('is-today');
+          cell.className = cellClasses.join(' ');
+          cell.setAttribute('role', 'gridcell');
+          cell.setAttribute('tabindex', '0');
+
+          var hijriStr = isJawi
+            ? toArabicDigits(hDate.d) + ' ' + HIJRI_AR[hDate.m]
+            : hDate.d + ' ' + HIJRI_MS[hDate.m].slice(0, 3);
+
+          var gregStr = isJawi ? toArabicDigits(cellDate.getDate()) : String(cellDate.getDate());
+          var numCls = 'greg-num' + (col === 4 ? ' fri' : col === 5 ? ' sat' : col === 6 ? ' sun' : '');
+
+          var eventsHtml = events.map(function (ev) {
+            var flag = ev.country === 'MY' ? '🇲🇾 ' : (ev.country === 'SG' ? '🇸🇬 ' : '');
+            return '<div class="event-pill ' + ev.type + '" title="' + ev.title + '">' + flag + ev.title + '</div>';
+          }).join('');
+
+          cell.innerHTML =
+            '<div class="day-top">' +
+              '<span class="hijri-text' + (isJawi ? ' font-jawi' : '') + '"' + (isJawi ? ' dir="rtl"' : '') + '>' + hijriStr + '</span>' +
+              (hDate.d === 1 && !isOther ? '<span class="new-month-dot" title="Awal Bulan Hijrah"></span>' : '') +
+            '</div>' +
+            '<div class="' + numCls + (isJawi ? ' font-jawi' : '') + '">' + gregStr + '</div>' +
+            '<div class="event-stack">' + eventsHtml + '</div>';
+
+          (function (dt, hd, evs) {
+            cell.addEventListener('click', function () {
+              openModal(dt, hd, evs);
+            });
+            cell.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(dt, hd, evs);
+              }
+            });
+          })(cellDate, hDate, events);
+
+          el.calendarGrid.appendChild(cell);
+        }
+
+        if (isJawi) {
+          el.eventsTitle.textContent = 'ڤريستيوا & چوتي عموم بولن اين';
+          el.eventsTitle.className = 'legend-title font-jawi';
+          el.eventsTitle.dir = 'rtl';
+          el.footerDisclaimer.textContent = '*تاريخ هجرة & چوتي كأڬاماءن ترتعلوق كڤد ڤڠومومن رسمي JAKIM / MUIS.';
+          el.footerDisclaimer.className = 'font-jawi';
+        } else {
+          el.eventsTitle.textContent = 'Peristiwa & Cuti Umum Bulan Ini';
+          el.eventsTitle.className = 'legend-title';
+          el.eventsTitle.dir = 'ltr';
+          el.footerDisclaimer.textContent = '*Tarikh Hijrah & cuti keagamaan tertakluk kepada pengumuman rasmi JAKIM / MUIS.';
+          el.footerDisclaimer.className = '';
+        }
+
+        if (monthlyEvents.length === 0) {
+          el.holidayChips.innerHTML = '<span style="font-size:12px;color:#64748b;font-style:italic;">' +
+            (isJawi ? 'تيادا چوتي عموم اوتام ديريكودكن.' : 'Tiada cuti umum utama direkodkan.') + '</span>';
+        } else {
+          el.holidayChips.innerHTML = monthlyEvents.map(function (ev) {
+            var tag = ev.country === 'MY' ? 'MY' : (ev.country === 'SG' ? 'SG' : 'MY & SG');
+            var dayLabel = isJawi ? toArabicDigits(ev.day) : ev.day;
+            var monLabel = isJawi ? MONTHS_JAWI[month] : MONTHS_MS[month].slice(0, 3);
+            return '<span class="h-chip ' + ev.type + '">' +
+              '<span class="h-chip-date">' + dayLabel + ' ' + monLabel + '</span>' +
+              '<span>' + ev.title + '</span>' +
+              '<span style="opacity:0.7;font-size:9.5px;">(' + tag + ')</span>' +
+            '</span>';
+          }).join('');
+        }
+
+        el.colorKey.innerHTML = isJawi
+          ? '<span class="key-item"><span class="swatch" style="background:#0b5d46;"></span><span class="font-jawi">كبسارن إسلام</span></span>' +
+            '<span class="key-item"><span class="swatch" style="background:#fbbf24;"></span><span class="font-jawi">چوتي عموم</span></span>' +
+            '<span class="key-item"><span class="swatch" style="background:#fff3e0;border:1px solid #f59e0b;"></span><span class="font-jawi">هاري جمعة</span></span>'
+          : '<span class="key-item"><span class="swatch" style="background:#0b5d46;"></span>Kebesaran Islam</span>' +
+            '<span class="key-item"><span class="swatch" style="background:#fbbf24;"></span>Cuti Umum</span>' +
+            '<span class="key-item"><span class="swatch" style="background:#fff3e0;border:1px solid #f59e0b;"></span>Hari Jumaat</span>';
+
+        populateMonthSelect();
+        renderPrayerTable();
+      }
+
+      // ============================================================
+      // 6. MODAL (WITH DAILY HADITH & MYHADITH JAKIM LINK)
+      // ============================================================
+      function openModal(dt, hd, events) {
+        var isJawi = state.script === 'jawi';
+        var dayName = WEEKDAYS[(dt.getDay() + 6) % 7];
+        var gregFull = (isJawi ? dayName.jawi : dayName.rumi) + ', ' +
+          (isJawi ? toArabicDigits(dt.getDate()) : dt.getDate()) + ' ' +
+          (isJawi ? MONTHS_JAWI[dt.getMonth()] : MONTHS_MS[dt.getMonth()]) + ' ' +
+          (isJawi ? toArabicDigits(dt.getFullYear()) : dt.getFullYear());
+
+        var hijriFull = (isJawi ? toArabicDigits(hd.d) : hd.d) + ' ' +
+          (isJawi ? HIJRI_AR[hd.m] : HIJRI_MS[hd.m]) + ' ' +
+          (isJawi ? toArabicDigits(hd.y) + ' هـ' : hd.y + 'H');
+
+        el.modalTitle.textContent = isJawi ? 'معلومت تاريخ & حديث هارين' : 'Maklumat Tarikh & Hadis Harian';
+
+        var evHtml = '';
+        if (events.length > 0) {
+          evHtml = events.map(function (ev) {
+            var scope = ev.country === 'MY' ? 'Malaysia' : (ev.country === 'SG' ? 'Singapura' : 'MY & SG');
+            return '<div class="modal-event-item ' + ev.type + '">' +
+              '<span>' + ev.title + '</span>' +
+              '<span style="font-size:11px;opacity:0.8;">' + scope + '</span>' +
+            '</div>';
+          }).join('');
+        }
+
+        var hadith = getDailyHadith(dt);
+        var hadithHtml =
+          '<div class="hadith-card">' +
+            '<span class="hadith-badge">' + (isJawi ? 'حديث ڤيليهن هاري اين' : 'Hadis Pilihan Hari Ini') + '</span>' +
+            '<p class="hadith-arabic">' + hadith.ar + '</p>' +
+            '<p class="hadith-translation">"' + hadith.ms + '"</p>' +
+            '<p class="hadith-source">' + hadith.src + '</p>' +
+            '<a class="myhadith-link" href="https://myhadith.islam.gov.my/" target="_blank" rel="noopener noreferrer">' +
+              (isJawi ? 'روجوع لانجوت د MyHadith JAKIM ↗' : 'Rujuk Hadis Lanjut di MyHadith JAKIM ↗') +
+            '</a>' +
+          '</div>';
+
+        el.modalBody.innerHTML =
+          '<p class="modal-date-greg' + (isJawi ? ' font-jawi' : '') + '">' + gregFull + '</p>' +
+          '<p class="modal-date-hijri' + (isJawi ? ' font-jawi' : '') + '">' + hijriFull + '</p>' +
+          evHtml +
+          hadithHtml;
+
+        el.dateModal.classList.add('open');
+      }
+
+      function closeModal() {
+        el.dateModal.classList.remove('open');
+      }
+
+      // ============================================================
+      // 7. 3D FLIP TRANSITION & EVENT LISTENERS
+      // ============================================================
+      function goToMonth(target) {
+        if (target < 0 || target > 11 || target === state.month || state.animating) return;
+        var isNext = target > state.month;
+        var outCls = isNext ? 'flip-out-next' : 'flip-out-prev';
+        var inCls = isNext ? 'flip-in-next' : 'flip-in-prev';
+
+        state.animating = true;
+        el.calendarCard.classList.add(outCls);
+        setTimeout(function () {
+          state.month = target;
+          renderCalendar();
+          el.calendarCard.classList.remove(outCls);
+          el.calendarCard.classList.add(inCls);
+          void el.calendarCard.offsetWidth;
+          el.calendarCard.classList.remove(inCls);
+          setTimeout(function () {
+            state.animating = false;
+          }, 300);
+        }, 180);
+      }
+
+      function setScript(mode) {
+        state.script = mode;
+        el.scriptRumiBtn.classList.toggle('active', mode === 'rumi');
+        el.scriptJawiBtn.classList.toggle('active', mode === 'jawi');
+        renderCalendar();
+      }
+
+      function setFilter(filter) {
+        state.filter = filter;
+        el.filterAllBtn.classList.toggle('active', filter === 'ALL');
+        el.filterMyBtn.classList.toggle('active', filter === 'MY');
+        el.filterSgBtn.classList.toggle('active', filter === 'SG');
+        renderCalendar();
+      }
+
+      el.prevBtn.addEventListener('click', function () { goToMonth(state.month - 1); });
+      el.nextBtn.addEventListener('click', function () { goToMonth(state.month + 1); });
+      el.monthSelect.addEventListener('change', function (e) { goToMonth(Number(e.target.value)); });
+      el.scriptRumiBtn.addEventListener('click', function () { setScript('rumi'); });
+      el.scriptJawiBtn.addEventListener('click', function () { setScript('jawi'); });
+      el.filterAllBtn.addEventListener('click', function () { setFilter('ALL'); });
+      el.filterMyBtn.addEventListener('click', function () { setFilter('MY'); });
+      el.filterSgBtn.addEventListener('click', function () { setFilter('SG'); });
+      el.citySelect.addEventListener('change', function (e) {
+        state.city = e.target.value;
+        renderPrayerTable();
+      });
+      el.printBtn.addEventListener('click', function () { window.print(); });
+      el.modalCloseBtn.addEventListener('click', closeModal);
+      el.dateModal.addEventListener('click', function (e) {
+        if (e.target === el.dateModal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Render immediately on load
+      renderCalendar();
+
+      // ============================================================
+      // 8. PWA INSTALL PROMPT (beforeinstallprompt)
+      // ============================================================
+      var deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (el.installBtn) {
+          el.installBtn.classList.add('show');
+        }
+      });
+
+      if (el.installBtn) {
+        el.installBtn.addEventListener('click', function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            el.installBtn.classList.remove('show');
+          }).catch(function () {
+            deferredPrompt = null;
+            el.installBtn.classList.remove('show');
+          });
+        });
+      }
+
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        if (el.installBtn) {
+          el.installBtn.classList.remove('show');
+        }
+      });
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
