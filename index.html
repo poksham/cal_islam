@@ -1642,34 +1642,43 @@
           el.installLabel.textContent = isJawi ? 'ڤاسڠ' : 'Pasang App';
         }
 
-        el.calMonthTitle.textContent = (isJawi ? MONTHS_JAWI[month] : MONTHS_MS[month]) + ' ' +
-          (isJawi ? toArabicDigits(YEAR) : YEAR);
-        el.calMonthTitle.className = 'cal-month-title' + (isJawi ? ' font-jawi' : '');
+        // Dynamic Month & Year Title (never hardcoded)
+        var monthTitleEl = document.getElementById('calMonthTitle');
+        var hijriRangeEl = document.getElementById('calHijriRange');
+
+        if (monthTitleEl) {
+          monthTitleEl.textContent = (isJawi ? MONTHS_JAWI[month] : MONTHS_MS[month]) + ' ' +
+            (isJawi ? toArabicDigits(YEAR) : YEAR);
+          monthTitleEl.className = 'cal-month-title' + (isJawi ? ' font-jawi' : '');
+          monthTitleEl.dir = isJawi ? 'rtl' : 'ltr';
+        }
 
         var firstDay = new Date(YEAR, month, 1);
         var lastDay = new Date(YEAR, month + 1, 0);
         var hStart = getHijriDate(firstDay);
         var hEnd = getHijriDate(lastDay);
 
-        if (isJawi) {
-          el.calHijriRange.className = 'cal-hijri-range font-jawi';
-          el.calHijriRange.dir = 'rtl';
-          if (hStart.m === hEnd.m) {
-            el.calHijriRange.textContent = HIJRI_AR[hStart.m] + ' ' + toArabicDigits(hStart.y) + ' هـ';
+        if (hijriRangeEl) {
+          if (isJawi) {
+            hijriRangeEl.className = 'cal-hijri-range font-jawi';
+            hijriRangeEl.dir = 'rtl';
+            if (hStart.m === hEnd.m) {
+              hijriRangeEl.textContent = HIJRI_AR[hStart.m] + ' ' + toArabicDigits(hStart.y) + ' هـ';
+            } else {
+              var yAr = hStart.y === hEnd.y
+                ? toArabicDigits(hEnd.y)
+                : toArabicDigits(hStart.y) + ' - ' + toArabicDigits(hEnd.y);
+              hijriRangeEl.textContent = HIJRI_AR[hStart.m] + ' | ' + HIJRI_AR[hEnd.m] + ' ' + yAr + ' هـ';
+            }
           } else {
-            var yAr = hStart.y === hEnd.y
-              ? toArabicDigits(hEnd.y)
-              : toArabicDigits(hStart.y) + ' - ' + toArabicDigits(hEnd.y);
-            el.calHijriRange.textContent = HIJRI_AR[hStart.m] + ' | ' + HIJRI_AR[hEnd.m] + ' ' + yAr + ' هـ';
-          }
-        } else {
-          el.calHijriRange.className = 'cal-hijri-range';
-          el.calHijriRange.dir = 'ltr';
-          if (hStart.m === hEnd.m) {
-            el.calHijriRange.textContent = HIJRI_MS[hStart.m] + ' ' + hStart.y + 'H';
-          } else {
-            var yMs = hStart.y === hEnd.y ? hEnd.y + 'H' : hStart.y + '–' + hEnd.y + 'H';
-            el.calHijriRange.textContent = HIJRI_MS[hStart.m] + ' – ' + HIJRI_MS[hEnd.m] + ' ' + yMs;
+            hijriRangeEl.className = 'cal-hijri-range';
+            hijriRangeEl.dir = 'ltr';
+            if (hStart.m === hEnd.m) {
+              hijriRangeEl.textContent = HIJRI_MS[hStart.m] + ' ' + hStart.y + 'H';
+            } else {
+              var yMs = hStart.y === hEnd.y ? hEnd.y + 'H' : hStart.y + '–' + hEnd.y + 'H';
+              hijriRangeEl.textContent = HIJRI_MS[hStart.m] + ' – ' + HIJRI_MS[hEnd.m] + ' ' + yMs;
+            }
           }
         }
 
@@ -1906,6 +1915,45 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeModal();
       });
+
+      // Touch Swipe Support (Left = Next Month, Right = Previous Month)
+      var touchStartX = 0;
+      var touchStartY = 0;
+      var touchEndX = 0;
+      var touchEndY = 0;
+      var isSwiping = false;
+      var SWIPE_THRESHOLD = 50;
+
+      el.calendarCard.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchEndX = touchStartX;
+        touchEndY = touchStartY;
+        isSwiping = true;
+      }, { passive: true });
+
+      el.calendarCard.addEventListener('touchmove', function (e) {
+        if (!isSwiping || e.touches.length !== 1) return;
+        touchEndX = e.touches[0].clientX;
+        touchEndY = e.touches[0].clientY;
+      }, { passive: true });
+
+      el.calendarCard.addEventListener('touchend', function () {
+        if (!isSwiping) return;
+        isSwiping = false;
+        var deltaX = touchEndX - touchStartX;
+        var deltaY = touchEndY - touchStartY;
+
+        // Ignore vertical scrolling; only trigger when horizontal swipe clearly dominates
+        if (Math.abs(deltaX) > SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+          if (deltaX < 0) {
+            goToMonth(state.month + 1); // Swipe left -> Next month
+          } else {
+            goToMonth(state.month - 1); // Swipe right -> Previous month
+          }
+        }
+      }, { passive: true });
 
       renderCalendar();
 
